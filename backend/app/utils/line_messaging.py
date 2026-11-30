@@ -2,6 +2,7 @@ import base64
 import hashlib
 import hmac
 import logging
+import random
 from typing import Any, Dict, List, Optional
 import requests
 from app.config import (
@@ -16,6 +17,14 @@ logger = logging.getLogger(__name__)
 
 LINE_API_BASE = "https://api.line.me/v2/bot/message"
 LINE_TIMEOUT_SECONDS = 10
+
+THAI_ANNOUNCEMENT_INTROS: List[str] = [
+    "🔥 มีงานพาร์ทไทม์เปิดรับสมัครใหม่จ้า! เต็มปุ๊บ ปิดรับปั๊บ กดดูรายละเอียดและสมัครได้เลยด้านล่าง 👇",
+    "📢 งานใหม่มาแล้วจ้าาา! ใครว่างวันไหนลองเช็กรายละเอียดแล้วรีบสมัครเลยนะ 👇",
+    "👋 ใครกำลังหางานพาร์ทไทม์ยกมือขึ้น! มีตำแหน่งเปิดรับใหม่ รีบกดสมัครก่อนเต็มน้า 👇",
+    "✨ อัปเดตงานพาร์ทไทม์ใหม่จาก PSU Phuket Job Hub จ้า! ดูค่าตอบแทนและตารางงานด้านล่างได้เลย 👇",
+    "💰 โอกาสหารายได้เสริมมาแล้ว! มีงานใหม่เปิดรับสมัคร กดดูรายละเอียดแล้วจองสิทธิ์ได้เลย 👇",
+]
 
 
 def verify_line_signature(body: bytes, signature: Optional[str]) -> bool:
@@ -379,6 +388,11 @@ def push_job_announcement(job: Job, target_group_id: Optional[str] = None) -> Di
             "detail": "LINE_GROUP_ID is not configured. Invite the bot to your LINE Group (or send !groupid in the group) and add LINE_GROUP_ID to .env.",
         }
 
+    intro_message = {
+        "type": "text",
+        "text": random.choice(THAI_ANNOUNCEMENT_INTROS),
+    }
+
     flex_message = {
         "type": "flex",
         "altText": f"New PSU Part-Time Job: {job.title} (฿{float(job.compensation_amount):,.0f})",
@@ -389,7 +403,7 @@ def push_job_announcement(job: Job, target_group_id: Optional[str] = None) -> Di
         resp = requests.post(
             f"{LINE_API_BASE}/push",
             headers=_line_headers(),
-            json={"to": group_id, "messages": [flex_message]},
+            json={"to": group_id, "messages": [intro_message, flex_message]},
             timeout=LINE_TIMEOUT_SECONDS,
         )
 
