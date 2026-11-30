@@ -2,7 +2,13 @@ import logging
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
 from sqlalchemy import desc
 from sqlalchemy.orm import Session
-from app.config import LINE_CHANNEL_ACCESS_TOKEN, LINE_CHANNEL_SECRET, LINE_GROUP_ID, PUBLIC_WEB_URL
+from app.config import (
+    LINE_CHANNEL_ACCESS_TOKEN,
+    LINE_CHANNEL_SECRET,
+    LINE_GROUP_ID,
+    LINE_DEBUG_GROUP_ID,
+    PUBLIC_WEB_URL,
+)
 from app.database import get_db
 from app.dependencies import require_admin
 from app.models.job import Job
@@ -87,24 +93,18 @@ async def line_webhook(
         source = event.get("source", {})
         source_type = source.get("type")  # "user" | "group" | "room"
 
-        # 1. Bot joined a LINE Group -> reply with Group ID for 5-second setup
+        # 1. Bot joined a LINE Group -> log Group ID privately to server logs only
         if event_type == "join" and source_type == "group":
             group_id = source.get("groupId", "")
             logger.info("LINE Bot joined groupId: %s", group_id)
             print(f"[LINE WEBHOOK] Joined LINE Group! LINE_GROUP_ID={group_id}", flush=True)
-            reply_line_messages(
-                reply_token,
-                [
-                    {
-                        "type": "text",
-                        "text": (
-                            "Hello! PSU Part-Time Job Hub Bot is ready for this group.\n\n"
-                            f"Group ID:\n{group_id}\n\n"
-                            "Paste this into LINE_GROUP_ID in your server .env to receive automatic job announcements here."
-                        ),
-                    }
-                ],
+            welcome_text = (
+                "Hello! PSU Part-Time Job Hub Bot is now active in this group "
+                "and will share official campus part-time job announcements here."
             )
+            if LINE_DEBUG_GROUP_ID:
+                welcome_text += f"\n\n[Debug] LINE_GROUP_ID={group_id}"
+            reply_line_messages(reply_token, [{"type": "text", "text": welcome_text}])
             continue
 
         # 2. Text message events
@@ -112,15 +112,16 @@ async def line_webhook(
             text_msg = event["message"].get("text", "").strip()
             lower_msg = text_msg.lower()
 
-            # Group command helper: !groupid
+            # Group command helper: !groupid (logs to server; only replies in chat if LINE_DEBUG_GROUP_ID=true)
             if source_type == "group":
                 if lower_msg in ("!groupid", "/groupid", "!setup"):
                     group_id = source.get("groupId", "")
                     print(f"[LINE WEBHOOK] Group ID requested: LINE_GROUP_ID={group_id}", flush=True)
-                    reply_line_messages(
-                        reply_token,
-                        [{"type": "text", "text": f"LINE_GROUP_ID={group_id}"}],
-                    )
+                    if LINE_DEBUG_GROUP_ID:
+                        reply_line_messages(
+                            reply_token,
+                            [{"type": "text", "text": f"[Debug] LINE_GROUP_ID={group_id}"}],
+                        )
                 continue
 
             # 1-on-1 Student Self-Service Chatbot (0 quota — Unlimited!)

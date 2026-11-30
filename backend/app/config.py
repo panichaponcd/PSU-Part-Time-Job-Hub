@@ -34,6 +34,7 @@ ADMIN_EMAILS = {
 LINE_CHANNEL_ACCESS_TOKEN = os.getenv("LINE_CHANNEL_ACCESS_TOKEN", "").strip()
 LINE_CHANNEL_SECRET = os.getenv("LINE_CHANNEL_SECRET", "").strip()
 LINE_GROUP_ID = os.getenv("LINE_GROUP_ID", "").strip()
+LINE_DEBUG_GROUP_ID = os.getenv("LINE_DEBUG_GROUP_ID", "false").lower() == "true"
 PUBLIC_WEB_URL = os.getenv(
     "PUBLIC_WEB_URL", "https://budget-dorm-server.tail6de02b.ts.net"
 ).rstrip("/")
