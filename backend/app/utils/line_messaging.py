@@ -253,8 +253,8 @@ def _line_headers() -> Dict[str, str]:
 
 def push_job_announcement(job: Job, target_group_id: Optional[str] = None) -> Dict[str, Any]:
     """
-    Announce a job to the configured LINE Group (1 message regardless of group size),
-    or fall back to Broadcasting to all LINE OA followers if no group ID is set.
+    Announce a job strictly to the configured campus LINE Group (O(1) quota:
+    1 message per post regardless of group size). Never broadcasts to 1-on-1 DMs.
     """
     if not LINE_CHANNEL_ACCESS_TOKEN:
         return {
@@ -263,47 +263,39 @@ def push_job_announcement(job: Job, target_group_id: Optional[str] = None) -> Di
             "detail": "LINE_CHANNEL_ACCESS_TOKEN is not configured on the server.",
         }
 
+    group_id = (target_group_id or LINE_GROUP_ID or "").strip()
+    if not group_id:
+        return {
+            "sent": False,
+            "mode": "unconfigured",
+            "detail": "LINE_GROUP_ID is not configured. Invite the bot to your LINE Group (or send !groupid in the group) and add LINE_GROUP_ID to .env.",
+        }
+
     flex_message = {
         "type": "flex",
         "altText": f"New PSU Part-Time Job: {job.title} (฿{float(job.compensation_amount):,.0f})",
         "contents": build_job_flex_bubble(job),
     }
 
-    group_id = (target_group_id or LINE_GROUP_ID or "").strip()
-
     try:
-        if group_id:
-            resp = requests.post(
-                f"{LINE_API_BASE}/push",
-                headers=_line_headers(),
-                json={"to": group_id, "messages": [flex_message]},
-                timeout=LINE_TIMEOUT_SECONDS,
-            )
-            mode = "group"
-        else:
-            resp = requests.post(
-                f"{LINE_API_BASE}/broadcast",
-                headers=_line_headers(),
-                json={"messages": [flex_message]},
-                timeout=LINE_TIMEOUT_SECONDS,
-            )
-            mode = "broadcast"
+        resp = requests.post(
+            f"{LINE_API_BASE}/push",
+            headers=_line_headers(),
+            json={"to": group_id, "messages": [flex_message]},
+            timeout=LINE_TIMEOUT_SECONDS,
+        )
 
         if 200 <= resp.status_code < 300:
             return {
                 "sent": True,
-                "mode": mode,
-                "detail": (
-                    "Job announcement sent to LINE Group!"
-                    if mode == "group"
-                    else "Job announcement broadcasted to LINE OA followers!"
-                ),
+                "mode": "group",
+                "detail": "Job announcement sent to LINE Group!",
             }
 
         logger.warning("LINE API returned %s: %s", resp.status_code, resp.text)
         return {
             "sent": False,
-            "mode": mode,
+            "mode": "group",
             "detail": f"LINE API error ({resp.status_code}): {resp.text}",
         }
     except Exception as exc:
