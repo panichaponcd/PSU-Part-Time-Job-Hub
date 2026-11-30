@@ -329,6 +329,175 @@ def build_jobs_carousel(jobs: List[Job], alt_text: str = "PSU Phuket Open Part-T
     }
 
 
+def build_menu_flex_card() -> Dict[str, Any]:
+    """Build the PSU-branded Welcome / Help Menu Flex Card for 1-on-1 DMs."""
+    web_url = f"{PUBLIC_WEB_URL}/jobs"
+
+    def _menu_row(
+        label: str,
+        action_text: str,
+        bg_color: str,
+        border_color: str,
+        text_color: str,
+        chevron_color: str,
+    ) -> Dict[str, Any]:
+        return {
+            "type": "box",
+            "layout": "horizontal",
+            "backgroundColor": bg_color,
+            "borderColor": border_color,
+            "borderWidth": "1px",
+            "cornerRadius": "12px",
+            "paddingAll": "12px",
+            "alignItems": "center",
+            "action": {
+                "type": "message",
+                "label": label[:40],
+                "text": action_text,
+            },
+            "contents": [
+                {
+                    "type": "text",
+                    "text": label,
+                    "size": "sm",
+                    "weight": "bold",
+                    "color": text_color,
+                    "flex": 1,
+                },
+                {
+                    "type": "text",
+                    "text": "›",
+                    "size": "md",
+                    "weight": "bold",
+                    "color": chevron_color,
+                    "flex": 0,
+                },
+            ],
+        }
+
+    bubble: Dict[str, Any] = {
+        "type": "bubble",
+        "size": "mega",
+        "body": {
+            "type": "box",
+            "layout": "vertical",
+            "paddingAll": "0px",
+            "contents": [
+                {
+                    "type": "box",
+                    "layout": "vertical",
+                    "paddingAll": "18px",
+                    "spacing": "xs",
+                    "background": {
+                        "type": "linearGradient",
+                        "angle": "135deg",
+                        "startColor": "#002D62",
+                        "endColor": "#0B132B",
+                    },
+                    "contents": [
+                        {
+                            "type": "text",
+                            "text": "PSU PHUKET CAMPUS",
+                            "color": "#38BDF8",
+                            "size": "xxs",
+                            "weight": "bold",
+                        },
+                        {
+                            "type": "text",
+                            "text": "PSU Part-Time Job Hub Bot",
+                            "color": "#FFFFFF",
+                            "size": "lg",
+                            "weight": "bold",
+                            "wrap": True,
+                        },
+                        {
+                            "type": "text",
+                            "text": "Browse open campus shifts anytime — free & instant.",
+                            "color": "#CBD5E1",
+                            "size": "xs",
+                            "wrap": True,
+                            "margin": "xs",
+                        },
+                    ],
+                },
+                {
+                    "type": "box",
+                    "layout": "vertical",
+                    "paddingAll": "14px",
+                    "spacing": "sm",
+                    "contents": [
+                        _menu_row(
+                            label="📋  Latest Open Jobs",
+                            action_text="jobs",
+                            bg_color="#F8FAFC",
+                            border_color="#E2E8F0",
+                            text_color="#0F172A",
+                            chevron_color="#94A3B8",
+                        ),
+                        _menu_row(
+                            label="💰  Highest Allowance",
+                            action_text="top",
+                            bg_color="#ECFDF5",
+                            border_color="#A7F3D0",
+                            text_color="#047857",
+                            chevron_color="#10B981",
+                        ),
+                        _menu_row(
+                            label="🏫  On-Campus Only",
+                            action_text="campus",
+                            bg_color="#EFF6FF",
+                            border_color="#BFDBFE",
+                            text_color="#1D4ED8",
+                            chevron_color="#60A5FA",
+                        ),
+                    ],
+                },
+            ],
+        },
+        "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "paddingStart": "14px",
+            "paddingEnd": "14px",
+            "paddingTop": "0px",
+            "paddingBottom": "14px",
+            "contents": [
+                {
+                    "type": "box",
+                    "layout": "vertical",
+                    "backgroundColor": "#002D62",
+                    "cornerRadius": "99px",
+                    "paddingTop": "11px",
+                    "paddingBottom": "11px",
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                    "action": {
+                        "type": "uri",
+                        "label": "Open PSU Job Hub Web",
+                        "uri": web_url,
+                    },
+                    "contents": [
+                        {
+                            "type": "text",
+                            "text": "🌐  Open PSU Job Hub Web",
+                            "color": "#FFFFFF",
+                            "size": "sm",
+                            "weight": "bold",
+                            "align": "center",
+                        }
+                    ],
+                }
+            ],
+        },
+    }
+
+    return {
+        "type": "flex",
+        "altText": "PSU Part-Time Job Hub — Main Menu",
+        "contents": bubble,
+    }
+
+
 def build_quick_reply() -> Dict[str, Any]:
     """Embedded Quick Reply buttons for 1-on-1 student self-service queries."""
     return {
@@ -337,7 +506,7 @@ def build_quick_reply() -> Dict[str, Any]:
                 "type": "action",
                 "action": {
                     "type": "message",
-                    "label": "Open Jobs",
+                    "label": "📋 Latest Jobs",
                     "text": "jobs",
                 },
             },
@@ -345,16 +514,32 @@ def build_quick_reply() -> Dict[str, Any]:
                 "type": "action",
                 "action": {
                     "type": "message",
-                    "label": "Top Allowance",
+                    "label": "💰 Top Pay",
                     "text": "top",
                 },
             },
             {
                 "type": "action",
                 "action": {
+                    "type": "message",
+                    "label": "🏫 On-Campus",
+                    "text": "campus",
+                },
+            },
+            {
+                "type": "action",
+                "action": {
                     "type": "uri",
-                    "label": "Open Web Hub",
+                    "label": "🌐 Web Hub",
                     "uri": f"{PUBLIC_WEB_URL}/jobs",
+                },
+            },
+            {
+                "type": "action",
+                "action": {
+                    "type": "message",
+                    "label": "❓ Help",
+                    "text": "help",
                 },
             },
         ]

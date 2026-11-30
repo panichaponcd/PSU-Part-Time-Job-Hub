@@ -15,6 +15,7 @@ from app.models.job import Job
 from app.models.user import User
 from app.utils.line_messaging import (
     build_jobs_carousel,
+    build_menu_flex_card,
     build_quick_reply,
     push_job_announcement,
     reply_line_messages,
@@ -107,7 +108,27 @@ async def line_webhook(
             reply_line_messages(reply_token, [{"type": "text", "text": welcome_text}])
             continue
 
-        # 2. Text message events
+        # 2. Student followed (added/unblocked) the bot -> send PSU Welcome Menu Card
+        if event_type == "follow" and source_type == "user":
+            try:
+                menu_msg = build_menu_flex_card()
+                menu_msg["quickReply"] = build_quick_reply()
+                reply_line_messages(reply_token, [menu_msg])
+            except Exception:
+                logger.exception("Failed to handle LINE follow event")
+                reply_line_messages(
+                    reply_token,
+                    [
+                        {
+                            "type": "text",
+                            "text": f"Welcome to PSU Part-Time Job Hub! Tap a button below to browse open shifts or visit {PUBLIC_WEB_URL}/jobs",
+                            "quickReply": build_quick_reply(),
+                        }
+                    ],
+                )
+            continue
+
+        # 3. Text message events
         if event_type == "message" and event.get("message", {}).get("type") == "text":
             text_msg = event["message"].get("text", "").strip()
             lower_msg = text_msg.lower()
@@ -126,39 +147,86 @@ async def line_webhook(
 
             # 1-on-1 Student Self-Service Chatbot (0 quota — Unlimited!)
             if source_type == "user":
-                if any(k in lower_msg for k in ("top", "high", "pay", "เงิน", "สูงสุด")):
-                    jobs = (
-                        db.query(Job)
-                        .filter(Job.is_active == True, Job.status == "OPEN")
-                        .order_by(desc(Job.compensation_amount), desc(Job.created_at))
-                        .limit(5)
-                        .all()
-                    )
-                    alt_text = "Top Paying PSU Part-Time Jobs"
-                else:
-                    jobs = (
-                        db.query(Job)
-                        .filter(Job.is_active == True, Job.status == "OPEN")
-                        .order_by(desc(Job.created_at))
-                        .limit(5)
-                        .all()
-                    )
-                    alt_text = "Latest Open PSU Part-Time Jobs"
+                try:
+                    # Help / Menu / Greeting -> PSU Welcome Menu Card
+                    if lower_msg in ("hi", "hello", "hey", "?") or any(
+                        k in lower_msg for k in ("help", "menu", "เมนู", "ช่วย", "สวัสดี")
+                    ):
+                        menu_msg = build_menu_flex_card()
+                        menu_msg["quickReply"] = build_quick_reply()
+                        reply_line_messages(reply_token, [menu_msg])
+                        continue
 
-                if not jobs:
+                    if any(k in lower_msg for k in ("campus", "internal", "ในมอ", "ในวิทยาเขต")):
+                        jobs = (
+                            db.query(Job)
+                            .filter(
+                                Job.is_active == True,
+                                Job.status == "OPEN",
+                                Job.job_type == "INTERNAL",
+                            )
+                            .order_by(desc(Job.created_at))
+                            .limit(5)
+                            .all()
+                        )
+                        alt_text = "On-Campus PSU Part-Time Jobs"
+                        empty_text = (
+                            f"There are currently no open on-campus shifts. "
+                            f"Try Latest Jobs or visit {PUBLIC_WEB_URL}/jobs"
+                        )
+                    elif any(k in lower_msg for k in ("top", "high", "pay", "เงิน", "สูงสุด")):
+                        jobs = (
+                            db.query(Job)
+                            .filter(Job.is_active == True, Job.status == "OPEN")
+                            .order_by(desc(Job.compensation_amount), desc(Job.created_at))
+                            .limit(5)
+                            .all()
+                        )
+                        alt_text = "Top Paying PSU Part-Time Jobs"
+                        empty_text = (
+                            f"There are currently no open campus shifts. "
+                            f"Check back soon at {PUBLIC_WEB_URL}/jobs"
+                        )
+                    else:
+                        jobs = (
+                            db.query(Job)
+                            .filter(Job.is_active == True, Job.status == "OPEN")
+                            .order_by(desc(Job.created_at))
+                            .limit(5)
+                            .all()
+                        )
+                        alt_text = "Latest Open PSU Part-Time Jobs"
+                        empty_text = (
+                            f"There are currently no open campus shifts. "
+                            f"Check back soon at {PUBLIC_WEB_URL}/jobs"
+                        )
+
+                    if not jobs:
+                        reply_line_messages(
+                            reply_token,
+                            [
+                                {
+                                    "type": "text",
+                                    "text": empty_text,
+                                    "quickReply": build_quick_reply(),
+                                }
+                            ],
+                        )
+                    else:
+                        carousel_msg = build_jobs_carousel(jobs, alt_text=alt_text)
+                        carousel_msg["quickReply"] = build_quick_reply()
+                        reply_line_messages(reply_token, [carousel_msg])
+                except Exception:
+                    logger.exception("Error processing 1-on-1 LINE message: %s", text_msg)
                     reply_line_messages(
                         reply_token,
                         [
                             {
                                 "type": "text",
-                                "text": f"There are currently no open campus shifts. Check back soon at {PUBLIC_WEB_URL}/jobs",
+                                "text": "Sorry, something went wrong while fetching jobs. Please tap a menu button below to try again.",
                                 "quickReply": build_quick_reply(),
                             }
                         ],
                     )
-                else:
-                    carousel_msg = build_jobs_carousel(jobs, alt_text=alt_text)
-                    carousel_msg["quickReply"] = build_quick_reply()
-                    reply_line_messages(reply_token, [carousel_msg])
 
     return {"status": "ok"}
