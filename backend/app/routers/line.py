@@ -23,15 +23,12 @@ router = APIRouter(prefix="/api/line", tags=["LINE Messaging"])
 @router.get("/status/")
 @router.get("/status", include_in_schema=False)
 def line_status(_: User = Depends(require_admin)):
-    configured = bool(LINE_CHANNEL_ACCESS_TOKEN)
-    mode = "unconfigured"
-    if configured:
-        mode = "group" if LINE_GROUP_ID else "broadcast"
+    configured = bool(LINE_CHANNEL_ACCESS_TOKEN and LINE_GROUP_ID)
     return {
         "configured": configured,
         "webhook_configured": bool(LINE_CHANNEL_SECRET),
         "has_group_id": bool(LINE_GROUP_ID),
-        "mode": mode,
+        "mode": "group" if configured else "unconfigured",
     }
 
 
