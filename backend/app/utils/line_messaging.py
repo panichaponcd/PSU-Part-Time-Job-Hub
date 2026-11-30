@@ -31,172 +31,280 @@ def verify_line_signature(body: bytes, signature: Optional[str]) -> bool:
     return hmac.compare_digest(expected, signature)
 
 
-def _format_job_date(job: Job) -> str:
-    if job.schedules:
-        first = sorted(job.schedules, key=lambda s: (s.date, s.start_time))[0]
-        date_str = first.date.strftime("%d %b %Y")
-        start_str = first.start_time.strftime("%H:%M")
-        end_str = first.end_time.strftime("%H:%M")
-        extra = f" (+{len(job.schedules) - 1} more)" if len(job.schedules) > 1 else ""
-        return f"{date_str} • {start_str}-{end_str}{extra}"
-    return f"Term {job.academic_term}/{job.academic_year}"
+def _format_schedule_lines(job: Job) -> List[str]:
+    """Return up to 3 formatted shift schedule lines (matching real PSU LINE group format)."""
+    if not job.schedules:
+        return [f"Term {job.academic_term}/{job.academic_year}"]
+    ordered = sorted(job.schedules, key=lambda s: (s.date, s.start_time))
+    lines = [
+        f"{s.date.strftime('%d %b %Y')} • {s.start_time.strftime('%H:%M')}–{s.end_time.strftime('%H:%M')}"
+        for s in ordered[:3]
+    ]
+    if len(ordered) > 3:
+        lines.append(f"+{len(ordered) - 3} more shift(s) on web")
+    return lines
+
+
+def _resolve_poster_url(job: Job) -> Optional[str]:
+    """Return a valid HTTPS image URL for LINE Flex hero, prefixing relative /media paths."""
+    raw = (job.poster_image_url or "").strip()
+    if not raw:
+        return None
+    if raw.startswith("https://"):
+        return raw
+    if raw.startswith("/media/") and PUBLIC_WEB_URL.startswith("https://"):
+        return f"{PUBLIC_WEB_URL}{raw}"
+    return None
 
 
 def build_job_flex_bubble(job: Job) -> Dict[str, Any]:
-    """Build a PSU-branded LINE Flex Message Bubble for a campus job."""
+    """
+    Build a clean, timeless LINE Flex Message Bubble containing only fixed job
+    details (thumbnail, title, duties preview, allowance, dates/times, location).
+    Live status and seat counts stay on the web app so sent messages never go stale.
+    """
     allowance = f"฿{float(job.compensation_amount):,.0f} / Shift"
-    applicants = job.applicants_count
-    required = job.required_amount
-    seats_left = max(0, required - applicants)
-    seats_text = (
-        f"{seats_left} of {required} seats open"
-        if seats_left > 0
-        else f"Full ({applicants}/{required})"
-    )
     job_url = f"{PUBLIC_WEB_URL}/jobs/{job.id}"
-    status_color = "#10B981" if job.status == "OPEN" and seats_left > 0 else "#64748B"
+    org_name = job.organization_name or "PSU Phuket Campus"
+    poster_url = _resolve_poster_url(job)
 
-    bubble: Dict[str, Any] = {
-        "type": "bubble",
-        "size": "mega",
-        "header": {
+    # Top Banner: Clean Hero Poster with bottom scrim, or PSU Navy gradient header if no poster
+    if poster_url:
+        top_section: Dict[str, Any] = {
             "type": "box",
-            "layout": "horizontal",
-            "backgroundColor": "#002D62",
-            "paddingAll": "14px",
+            "layout": "vertical",
+            "contents": [
+                {
+                    "type": "image",
+                    "url": poster_url,
+                    "size": "full",
+                    "aspectMode": "cover",
+                    "aspectRatio": "20:11",
+                    "gravity": "center",
+                    "action": {"type": "uri", "uri": job_url},
+                },
+                {
+                    "type": "box",
+                    "layout": "vertical",
+                    "position": "absolute",
+                    "offsetBottom": "0px",
+                    "offsetStart": "0px",
+                    "offsetEnd": "0px",
+                    "height": "55%",
+                    "background": {
+                        "type": "linearGradient",
+                        "angle": "0deg",
+                        "startColor": "#0B132BE6",
+                        "endColor": "#0B132B00",
+                    },
+                    "contents": [],
+                },
+                {
+                    "type": "box",
+                    "layout": "vertical",
+                    "position": "absolute",
+                    "offsetBottom": "12px",
+                    "offsetStart": "14px",
+                    "offsetEnd": "14px",
+                    "contents": [
+                        {
+                            "type": "text",
+                            "text": "PSU PART-TIME JOB HUB",
+                            "color": "#38BDF8",
+                            "size": "xxs",
+                            "weight": "bold",
+                        },
+                        {
+                            "type": "text",
+                            "text": org_name[:60],
+                            "color": "#FFFFFF",
+                            "size": "xs",
+                            "weight": "bold",
+                            "wrap": True,
+                        },
+                    ],
+                },
+            ],
+        }
+    else:
+        top_section = {
+            "type": "box",
+            "layout": "vertical",
+            "paddingAll": "16px",
+            "spacing": "xs",
+            "background": {
+                "type": "linearGradient",
+                "angle": "135deg",
+                "startColor": "#002D62",
+                "endColor": "#0B132B",
+            },
             "contents": [
                 {
                     "type": "text",
                     "text": "PSU PART-TIME JOB HUB",
-                    "color": "#FFFFFF",
+                    "color": "#38BDF8",
+                    "size": "xxs",
                     "weight": "bold",
-                    "size": "xs",
-                    "gravity": "center",
-                    "flex": 1,
                 },
                 {
-                    "type": "box",
-                    "layout": "vertical",
-                    "backgroundColor": status_color,
-                    "cornerRadius": "12px",
-                    "paddingStart": "8px",
-                    "paddingEnd": "8px",
-                    "paddingTop": "2px",
-                    "paddingBottom": "2px",
-                    "flex": 0,
-                    "contents": [
-                        {
-                            "type": "text",
-                            "text": job.status,
-                            "color": "#FFFFFF",
-                            "size": "xxs",
-                            "weight": "bold",
-                        }
-                    ],
+                    "type": "text",
+                    "text": org_name[:60],
+                    "color": "#FFFFFF",
+                    "size": "sm",
+                    "weight": "bold",
+                    "wrap": True,
                 },
             ],
+        }
+
+    # Schedule lines + Location
+    detail_contents: List[Dict[str, Any]] = [
+        {
+            "type": "text",
+            "text": f"📅  {line}",
+            "size": "xs",
+            "color": "#334155",
+            "wrap": True,
+        }
+        for line in _format_schedule_lines(job)
+    ]
+    detail_contents.append(
+        {
+            "type": "text",
+            "text": f"📍  {job.location_type or 'PSU Phuket Campus'}",
+            "size": "xs",
+            "color": "#334155",
+            "wrap": True,
+        }
+    )
+
+    body_contents: List[Dict[str, Any]] = [
+        {
+            "type": "text",
+            "text": job.title[:80],
+            "weight": "bold",
+            "size": "md",
+            "color": "#0F172A",
+            "wrap": True,
         },
-        "body": {
+    ]
+
+    # Brief Duties / Description snippet
+    clean_desc = " ".join((job.description or "").split())
+    if clean_desc:
+        body_contents.append(
+            {
+                "type": "text",
+                "text": clean_desc[:140] + ("…" if len(clean_desc) > 140 else ""),
+                "size": "xs",
+                "color": "#64748B",
+                "wrap": True,
+                "maxLines": 2,
+            }
+        )
+
+    # Compact Emerald Allowance Pill
+    body_contents.append(
+        {
             "type": "box",
-            "layout": "vertical",
-            "spacing": "md",
-            "paddingAll": "16px",
+            "layout": "horizontal",
+            "margin": "md",
+            "backgroundColor": "#ECFDF5",
+            "borderColor": "#A7F3D0",
+            "borderWidth": "1px",
+            "cornerRadius": "99px",
+            "paddingStart": "12px",
+            "paddingEnd": "12px",
+            "paddingTop": "7px",
+            "paddingBottom": "7px",
+            "alignItems": "center",
             "contents": [
                 {
                     "type": "text",
-                    "text": job.title[:80],
+                    "text": "💰 Allowance",
+                    "size": "xs",
+                    "color": "#047857",
                     "weight": "bold",
-                    "size": "lg",
-                    "color": "#0F172A",
-                    "wrap": True,
+                    "flex": 1,
                 },
                 {
                     "type": "text",
-                    "text": job.organization_name or "PSU Phuket Campus",
-                    "size": "xs",
-                    "color": "#64748B",
-                    "wrap": True,
+                    "text": allowance,
+                    "size": "sm",
+                    "color": "#059669",
+                    "weight": "bold",
+                    "align": "end",
+                    "flex": 1,
                 },
-                {"type": "separator", "margin": "sm"},
+            ],
+        }
+    )
+
+    # Schedules & Location block
+    body_contents.append(
+        {
+            "type": "box",
+            "layout": "vertical",
+            "margin": "md",
+            "spacing": "xs",
+            "contents": detail_contents,
+        }
+    )
+
+    return {
+        "type": "bubble",
+        "size": "mega",
+        "body": {
+            "type": "box",
+            "layout": "vertical",
+            "paddingAll": "0px",
+            "contents": [
+                top_section,
                 {
                     "type": "box",
                     "layout": "vertical",
+                    "paddingAll": "14px",
                     "spacing": "sm",
-                    "margin": "sm",
-                    "contents": [
-                        {
-                            "type": "box",
-                            "layout": "baseline",
-                            "spacing": "sm",
-                            "contents": [
-                                {"type": "text", "text": "Allowance", "color": "#64748B", "size": "xs", "flex": 2},
-                                {"type": "text", "text": allowance, "color": "#059669", "size": "sm", "weight": "bold", "flex": 4, "wrap": True},
-                            ],
-                        },
-                        {
-                            "type": "box",
-                            "layout": "baseline",
-                            "spacing": "sm",
-                            "contents": [
-                                {"type": "text", "text": "Schedule", "color": "#64748B", "size": "xs", "flex": 2},
-                                {"type": "text", "text": _format_job_date(job), "color": "#1E293B", "size": "xs", "flex": 4, "wrap": True},
-                            ],
-                        },
-                        {
-                            "type": "box",
-                            "layout": "baseline",
-                            "spacing": "sm",
-                            "contents": [
-                                {"type": "text", "text": "Location", "color": "#64748B", "size": "xs", "flex": 2},
-                                {"type": "text", "text": job.location_type or "PSU Phuket", "color": "#1E293B", "size": "xs", "flex": 4, "wrap": True},
-                            ],
-                        },
-                        {
-                            "type": "box",
-                            "layout": "baseline",
-                            "spacing": "sm",
-                            "contents": [
-                                {"type": "text", "text": "Vacancies", "color": "#64748B", "size": "xs", "flex": 2},
-                                {"type": "text", "text": seats_text, "color": "#1E293B", "size": "xs", "weight": "bold", "flex": 4, "wrap": True},
-                            ],
-                        },
-                    ],
+                    "contents": body_contents,
                 },
             ],
         },
         "footer": {
             "type": "box",
             "layout": "vertical",
-            "spacing": "sm",
-            "paddingAll": "14px",
+            "paddingStart": "14px",
+            "paddingEnd": "14px",
+            "paddingTop": "0px",
+            "paddingBottom": "14px",
             "contents": [
                 {
-                    "type": "button",
-                    "style": "primary",
-                    "color": "#002D62",
-                    "height": "sm",
+                    "type": "box",
+                    "layout": "vertical",
+                    "backgroundColor": "#002D62",
+                    "cornerRadius": "99px",
+                    "paddingTop": "10px",
+                    "paddingBottom": "10px",
+                    "alignItems": "center",
+                    "justifyContent": "center",
                     "action": {
                         "type": "uri",
-                        "label": "View & Apply Now",
+                        "label": "View Details & Apply",
                         "uri": job_url,
                     },
+                    "contents": [
+                        {
+                            "type": "text",
+                            "text": "View Details & Apply",
+                            "color": "#FFFFFF",
+                            "size": "sm",
+                            "weight": "bold",
+                            "align": "center",
+                        }
+                    ],
                 }
             ],
         },
     }
-
-    # Include hero poster image only when a valid HTTPS image URL is present
-    if job.poster_image_url and job.poster_image_url.startswith("https://"):
-        bubble["hero"] = {
-            "type": "image",
-            "url": job.poster_image_url,
-            "size": "full",
-            "aspectRatio": "20:11",
-            "aspectMode": "cover",
-            "action": {"type": "uri", "uri": job_url},
-        }
-
-    return bubble
 
 
 def build_jobs_carousel(jobs: List[Job], alt_text: str = "PSU Phuket Open Part-Time Jobs") -> Dict[str, Any]:
