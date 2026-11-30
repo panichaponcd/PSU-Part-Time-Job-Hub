@@ -183,7 +183,7 @@ def build_job_flex_bubble(job: Job) -> Dict[str, Any]:
             "type": "text",
             "text": job.title[:80],
             "weight": "bold",
-            "size": "lg",
+            "size": "md",
             "color": "#0F172A",
             "wrap": True,
         },
@@ -203,16 +203,20 @@ def build_job_flex_bubble(job: Job) -> Dict[str, Any]:
             }
         )
 
-    # Emerald Allowance Highlight Box
+    # Compact Emerald Allowance Pill
     body_contents.append(
         {
             "type": "box",
             "layout": "horizontal",
+            "margin": "md",
             "backgroundColor": "#ECFDF5",
             "borderColor": "#A7F3D0",
             "borderWidth": "1px",
-            "cornerRadius": "10px",
-            "paddingAll": "10px",
+            "cornerRadius": "99px",
+            "paddingStart": "12px",
+            "paddingEnd": "12px",
+            "paddingTop": "7px",
+            "paddingBottom": "7px",
             "alignItems": "center",
             "contents": [
                 {
@@ -226,7 +230,7 @@ def build_job_flex_bubble(job: Job) -> Dict[str, Any]:
                 {
                     "type": "text",
                     "text": allowance,
-                    "size": "md",
+                    "size": "sm",
                     "color": "#059669",
                     "weight": "bold",
                     "align": "end",
@@ -241,6 +245,7 @@ def build_job_flex_bubble(job: Job) -> Dict[str, Any]:
         {
             "type": "box",
             "layout": "vertical",
+            "margin": "md",
             "spacing": "xs",
             "contents": detail_contents,
         }
@@ -258,8 +263,8 @@ def build_job_flex_bubble(job: Job) -> Dict[str, Any]:
                 {
                     "type": "box",
                     "layout": "vertical",
-                    "paddingAll": "16px",
-                    "spacing": "md",
+                    "paddingAll": "14px",
+                    "spacing": "sm",
                     "contents": body_contents,
                 },
             ],
@@ -267,19 +272,35 @@ def build_job_flex_bubble(job: Job) -> Dict[str, Any]:
         "footer": {
             "type": "box",
             "layout": "vertical",
-            "paddingAll": "14px",
+            "paddingStart": "14px",
+            "paddingEnd": "14px",
             "paddingTop": "0px",
+            "paddingBottom": "14px",
             "contents": [
                 {
-                    "type": "button",
-                    "style": "primary",
-                    "color": "#002D62",
-                    "height": "sm",
+                    "type": "box",
+                    "layout": "vertical",
+                    "backgroundColor": "#002D62",
+                    "cornerRadius": "99px",
+                    "paddingTop": "10px",
+                    "paddingBottom": "10px",
+                    "alignItems": "center",
+                    "justifyContent": "center",
                     "action": {
                         "type": "uri",
                         "label": "View Details & Apply",
                         "uri": job_url,
                     },
+                    "contents": [
+                        {
+                            "type": "text",
+                            "text": "View Details & Apply",
+                            "color": "#FFFFFF",
+                            "size": "sm",
+                            "weight": "bold",
+                            "align": "center",
+                        }
+                    ],
                 }
             ],
         },
