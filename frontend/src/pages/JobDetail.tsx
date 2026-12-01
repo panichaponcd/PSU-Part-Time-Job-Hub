@@ -195,7 +195,7 @@ export function JobDetail() {
       <AppBackground />
 
       <PageTransition>
-        <main className="relative z-10 pt-4 sm:pt-6 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        <main className="relative z-10 pt-4 sm:pt-6 pb-12 sm:pb-16 px-6 max-w-[1600px] mx-auto w-full">
           {/* Main Glassmorphic Container (Stitch Baseline) */}
           <GlassCard variant="container">
             {/* Header: Back navigation, title, badges */}

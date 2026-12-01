@@ -7,7 +7,7 @@ function Articles() {
       title="Articles & Announcements"
       subtitle="News, university directives, and student career announcements"
       categoryTag="Campus News"
-      maxWidth="max-w-4xl"
+      maxWidth="max-w-6xl"
     >
       <EmptyState
         icon={Newspaper}

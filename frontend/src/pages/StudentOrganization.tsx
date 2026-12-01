@@ -6,7 +6,7 @@ function StudentOrganization() {
       title="Student Organization"
       subtitle="Student Development and Alumni Relations Office"
       categoryTag="University Unit"
-      maxWidth="max-w-4xl"
+      maxWidth="max-w-6xl"
     >
       <section className="space-y-4">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">

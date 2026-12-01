@@ -39,7 +39,7 @@ function Personnel() {
       title="Project Personnel"
       subtitle="The academic advisors and development team"
       categoryTag="Project Leadership"
-      maxWidth="max-w-4xl"
+      maxWidth="max-w-6xl"
     >
       <div className="flex flex-col gap-4">
         {personnel.map((person, i) => (

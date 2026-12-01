@@ -29,7 +29,7 @@ function AdminLayout() {
       <AppBackground image={bgImage} />
 
       {/* Main Admin Content Container */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col xl:flex-row gap-6 xl:gap-8">
+      <div className="relative z-10 w-full px-6 py-6 sm:py-8 flex flex-col xl:flex-row gap-6 xl:gap-8">
         {/* Left Sidebar for Desktop (1280px+) */}
         <aside className="w-64 shrink-0 hidden xl:block">
           <GlassCard variant="card" className="sticky top-24 overflow-hidden p-3.5 space-y-2">

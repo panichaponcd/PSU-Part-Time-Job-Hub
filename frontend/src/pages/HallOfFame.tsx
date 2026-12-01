@@ -7,7 +7,7 @@ function HallOfFame() {
       title="Student Hall of Fame"
       subtitle="Recognizing top-performing student workers across PSU Phuket"
       categoryTag="Excellence Honors"
-      maxWidth="max-w-4xl"
+      maxWidth="max-w-6xl"
     >
       <EmptyState
         icon={Trophy}
