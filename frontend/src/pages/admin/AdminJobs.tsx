@@ -166,15 +166,16 @@ function AdminJobs() {
   const selectedJobToDelete = jobs.find((j) => j.id === deleteConfirmId);
 
   return (
-    <div className="space-y-6">
+    <>
       <Toast
         message={toast.message}
         variant={toast.variant}
         onClose={() => setToast((prev) => ({ ...prev, message: null }))}
       />
 
-      {/* 1. Page Header */}
-      <JobManagementHeader />
+      <div className="space-y-6">
+        {/* 1. Page Header */}
+        <JobManagementHeader />
 
       {/* 2. Search & Filters Bar */}
       <JobManagementFilters
@@ -248,7 +249,8 @@ function AdminJobs() {
         onConfirm={handleDelete}
         isDeleting={isDeleting}
       />
-    </div>
+      </div>
+    </>
   );
 }
 

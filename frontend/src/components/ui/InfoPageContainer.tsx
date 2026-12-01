@@ -16,7 +16,7 @@ export const InfoPageContainer: FC<InfoPageContainerProps> = ({
   title,
   subtitle = 'Prince of Songkla University, Phuket Campus',
   categoryTag,
-  maxWidth = 'max-w-5xl',
+  maxWidth = 'max-w-7xl',
   children,
 }) => {
   return (
@@ -24,7 +24,7 @@ export const InfoPageContainer: FC<InfoPageContainerProps> = ({
       <AppBackground />
 
       <PageTransition>
-        <main className={`relative z-10 pt-6 sm:pt-8 pb-16 px-4 sm:px-6 lg:px-8 ${maxWidth} mx-auto w-full flex flex-col gap-6 font-sans`}>
+        <main className={`relative z-10 pt-6 sm:pt-8 pb-16 px-6 ${maxWidth} mx-auto w-full flex flex-col gap-6 font-sans`}>
           {/* Header Card */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}

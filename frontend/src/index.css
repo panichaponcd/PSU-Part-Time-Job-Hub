@@ -33,6 +33,16 @@
   }
 }
 
+/* Lift hardcoded micro-labels so Sarabun stays legible on mobile & widescreen */
+@layer utilities {
+  .text-\[10px\] {
+    font-size: 12px;
+  }
+  .text-\[11px\] {
+    font-size: 13px;
+  }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

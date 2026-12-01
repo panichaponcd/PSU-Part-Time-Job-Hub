@@ -98,7 +98,7 @@ function Home() {
             </Link>
 
             {/* Metrics Glassmorphic Card Bar */}
-            <div className="w-full max-w-4xl mx-auto mt-12 sm:mt-16 rounded-2xl backdrop-blur-md bg-white/10 dark:bg-slate-900/60 border border-white/20 dark:border-slate-700/50 shadow-2xl py-5 px-4 sm:px-8 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div className="w-full max-w-5xl mx-auto mt-12 sm:mt-16 rounded-2xl backdrop-blur-md bg-white/10 dark:bg-slate-900/60 border border-white/20 dark:border-slate-700/50 shadow-2xl py-5 px-4 sm:px-8 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
               {metrics.map((metric, idx) => {
                 const Icon = metric.icon;
                 return (
@@ -128,7 +128,7 @@ function Home() {
         {/* HOW IT WORKS SECTION                                                      */}
         {/* ========================================================================= */}
         <section className="relative w-full bg-slate-50 dark:bg-[#0b132b] border-t border-slate-200/80 dark:border-slate-800/80 px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-          <div className="max-w-6xl mx-auto">
+          <div className="max-w-7xl mx-auto">
             <div className="text-center mb-12 sm:mb-16">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-psu-blue/10 text-psu-blue dark:bg-psu-light/10 dark:text-psu-light mb-3">
                 <Sparkles className="w-3.5 h-3.5" />

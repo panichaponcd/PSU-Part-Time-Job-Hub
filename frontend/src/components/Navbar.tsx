@@ -92,22 +92,22 @@ function Navbar() {
   return (
     <>
       <header className="fixed top-0 inset-x-0 z-50 w-full bg-white/95 dark:bg-[#0b132b]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
-        <div className="max-w-7xl mx-auto h-[72px] px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="w-full h-[72px] px-6 flex items-center justify-between">
         
         {/* Left: Brand Logo & Title */}
         <Link
           to="/"
-          className="flex items-center gap-2.5 sm:gap-3.5 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-psu-blue rounded-lg pr-2 min-w-0"
+          className="flex items-center gap-3.5 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-psu-blue rounded-lg pr-2 min-w-0"
         >
-          <PsuLogo className="h-8 sm:h-9 w-auto shrink-0" />
-          <span className="text-base sm:text-xl font-bold tracking-tight text-slate-800 dark:text-slate-100 whitespace-nowrap truncate group-hover:text-psu-navy dark:group-hover:text-psu-light transition-colors">
+          <PsuLogo className="h-9 w-auto shrink-0" />
+          <span className="text-xl font-bold tracking-tight text-slate-800 dark:text-slate-100 whitespace-nowrap truncate group-hover:text-psu-navy dark:group-hover:text-psu-light transition-colors">
             Part-time Job Hub
           </span>
         </Link>
 
         {/* Desktop Navigation Links & Actions */}
-        <div className="hidden md:flex items-center gap-6 lg:gap-8">
-          <nav className="flex items-center space-x-7 text-sm font-medium">
+        <div className="hidden lg:flex items-center gap-6">
+          <nav className="flex items-center space-x-6 text-sm font-medium">
             <Link to="/" className={getLinkClasses('/')}>
               Home
             </Link>
@@ -287,7 +287,7 @@ function Navbar() {
         </div>
 
         {/* Mobile Right Controls: ThemeToggle + Hamburger Button */}
-        <div className="flex md:hidden items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
           <ThemeToggle />
           <button
             type="button"
@@ -312,7 +312,7 @@ function Navbar() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 top-[72px] bg-slate-950/60 dark:bg-black/75 backdrop-blur-sm z-40 md:hidden touch-none"
+              className="fixed inset-0 top-[72px] bg-slate-950/60 dark:bg-black/75 backdrop-blur-sm z-40 lg:hidden touch-none"
               aria-hidden="true"
             />
 
@@ -322,7 +322,7 @@ function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="fixed inset-x-0 top-[72px] z-50 md:hidden overflow-y-auto overscroll-contain max-h-[calc(100vh-72px)] bg-white dark:bg-[#0b132b] rounded-b-3xl border-b border-slate-200 dark:border-slate-800 shadow-xl px-5 py-5 transform-gpu will-change-[transform,opacity]"
+              className="fixed inset-x-0 top-[72px] z-50 lg:hidden overflow-y-auto overscroll-contain max-h-[calc(100vh-72px)] bg-white dark:bg-[#0b132b] rounded-b-3xl border-b border-slate-200 dark:border-slate-800 shadow-xl px-5 py-5 transform-gpu will-change-[transform,opacity]"
             >
               <div className="flex flex-col gap-1.5 pb-4">
                 {isLoggedIn() && (

@@ -39,7 +39,7 @@ export function ApplicantsTable({ applications, job, onOpenKickModal }: Applican
   const isJobCompleted = job?.status === 'COMPLETED';
 
   return (
-    <div className="hidden md:block bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-white/60 dark:border-slate-800 rounded-3xl shadow-xl overflow-hidden">
+    <div className="hidden lg:block bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-white/60 dark:border-slate-800 rounded-3xl shadow-xl overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] text-left border-collapse">
           <thead>

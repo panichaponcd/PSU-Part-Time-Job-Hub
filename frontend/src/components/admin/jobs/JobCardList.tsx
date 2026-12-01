@@ -19,7 +19,7 @@ export function JobCardList({
   announcingId = null,
 }: JobCardListProps) {
   return (
-    <div className="md:hidden flex flex-col gap-4">
+    <div className="lg:hidden flex flex-col gap-4">
       {jobs.map((job) => {
         const isInternal = job.job_type === 'INTERNAL';
         const applicantsCount = job.applicants_count || 0;

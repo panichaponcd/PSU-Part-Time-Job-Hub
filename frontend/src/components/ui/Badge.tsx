@@ -21,10 +21,10 @@ const statusStyles: Record<string, string> = {
 export function Badge({ status, label, className = '' }: BadgeProps) {
   const normalized = status.toUpperCase();
   const colorStyle = statusStyles[normalized] || 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
-  const displayLabel = label || normalized;
+  const displayLabel = label || normalized.replace(/_/g, ' ');
 
   return (
-    <span className={`inline-flex items-center text-[10px] font-heading font-black px-2.5 py-0.5 rounded-full tracking-wider uppercase transition-colors ${colorStyle} ${className}`}>
+    <span className={`inline-flex items-center whitespace-nowrap text-[10px] font-heading font-black px-2.5 py-0.5 rounded-full tracking-wider uppercase transition-colors ${colorStyle} ${className}`}>
       {displayLabel}
     </span>
   );

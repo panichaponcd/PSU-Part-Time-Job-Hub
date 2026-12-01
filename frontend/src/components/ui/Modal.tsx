@@ -51,7 +51,7 @@ export function Modal({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className={`relative w-full ${maxWidth} ${maxHeight} flex flex-col bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden z-10 transform-gpu will-change-[transform,opacity]`}
+            className={`relative w-full ${maxWidth} ${maxHeight} flex flex-col bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden z-10 transform-gpu will-change-[transform,opacity]`}
           >
             {title && (
               <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-slate-800 shrink-0">
@@ -65,7 +65,7 @@ export function Modal({
               </div>
             )}
 
-            <div className="p-5 sm:p-6 overflow-y-auto overscroll-contain flex-1">{children}</div>
+            <div className="p-6 overflow-y-auto overscroll-contain flex-1">{children}</div>
           </motion.div>
         </div>
       )}

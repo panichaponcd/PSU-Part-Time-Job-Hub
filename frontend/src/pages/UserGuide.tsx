@@ -43,7 +43,7 @@ export const UserGuide: FC = () => {
       title="System User Guide & Evaluation Manual"
       subtitle="Interactive Testing Walkthrough for Project Advisor & Stakeholders"
       categoryTag="Demonstration & Evaluation"
-      maxWidth="max-w-5xl"
+      maxWidth="max-w-7xl"
     >
       {/* Top Action Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-psu-blue/5 dark:bg-psu-light/5 border border-psu-blue/15 dark:border-psu-light/15">

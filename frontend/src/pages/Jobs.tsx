@@ -93,7 +93,7 @@ function Jobs() {
       <AppBackground />
 
       <PageTransition>
-        <div className="relative z-10 py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        <div className="relative z-10 py-8 sm:py-10 px-6 w-full">
           {/* Central Glassmorphic Workspace Container */}
           <GlassCard variant="container">
             {/* Section Header */}
@@ -118,8 +118,8 @@ function Jobs() {
             {/* Content Area: Loading / Grid / Empty State */}
             {loading ? (
               /* Loading Skeletons */
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-                {[1, 2, 3, 4].map((i) => (
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-5 sm:gap-6">
+                {[1, 2, 3, 4, 5, 6].map((i) => (
                   <div
                     key={i}
                     className="rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900/60 overflow-hidden shadow-sm animate-pulse flex flex-col h-[340px]"
@@ -135,7 +135,7 @@ function Jobs() {
               </div>
             ) : filteredJobs.length > 0 ? (
               /* Job Directory Grid */
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-5 sm:gap-6">
                 <AnimatePresence>
                   {filteredJobs.map((job) => (
                     <motion.div

@@ -218,7 +218,7 @@ export function Profile() {
       />
 
       <PageTransition>
-        <main className="relative z-10 pt-4 sm:pt-6 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full space-y-6 sm:space-y-8">
+        <main className="relative z-10 pt-4 sm:pt-6 pb-12 sm:pb-16 px-6 max-w-[1440px] mx-auto w-full space-y-6 sm:space-y-8">
           {showOnboardingBanner && (
             <AlertBanner
               variant="info"
