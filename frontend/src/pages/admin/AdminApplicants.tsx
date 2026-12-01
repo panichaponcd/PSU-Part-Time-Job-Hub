@@ -6,6 +6,7 @@ import apiRequest from '../../utils/api';
 import { TableListSkeleton } from '../../components/ui';
 import {
   ApplicantsHeader,
+  ApplicantWelfareSummary,
   ApplicantsFilters,
   ApplicantsTable,
   ApplicantsCardList,
@@ -163,20 +164,31 @@ export function AdminApplicants() {
         'Student Name',
         'Student ID',
         'Faculty',
+        'Religion',
+        'Meal Preference',
+        'Dietary / Allergies',
         'Applied Date',
         'Status',
         'Evaluated',
       ];
 
-      const rows = filteredApplications.map((app) => [
-        app.id,
-        `"${(app.student_name || '').replace(/"/g, '""')}"`,
-        `"${(app.student_id || '').replace(/"/g, '""')}"`,
-        `"${(app.faculty || '').replace(/"/g, '""')}"`,
-        app.application_date ? new Date(app.application_date).toISOString().slice(0, 10) : '',
-        app.evaluation ? 'COMPLETED' : app.status || 'PENDING',
-        app.evaluation ? 'Yes' : 'No',
-      ]);
+      const rows = filteredApplications.map((app) => {
+        const religion = (app.religion || '').trim();
+        const mealPref = religion.toLowerCase() === 'islam' ? 'Halal' : 'Standard';
+        const allergies = (app.allergies || '').trim() || 'None';
+        return [
+          app.id,
+          `"${(app.student_name || '').replace(/"/g, '""')}"`,
+          `"${(app.student_id || '').replace(/"/g, '""')}"`,
+          `"${(app.faculty || '').replace(/"/g, '""')}"`,
+          `"${(religion || 'Not Specified').replace(/"/g, '""')}"`,
+          `"${mealPref}"`,
+          `"${allergies.replace(/"/g, '""')}"`,
+          app.application_date ? new Date(app.application_date).toISOString().slice(0, 10) : '',
+          app.evaluation ? 'COMPLETED' : app.status || 'PENDING',
+          app.evaluation ? 'Yes' : 'No',
+        ];
+      });
 
       const csvContent =
         '\uFEFF' + [headers.join(','), ...rows.map((e) => e.join(','))].join('\n');
@@ -218,6 +230,9 @@ export function AdminApplicants() {
         totalApplicants={applications.length}
         onExportCsv={handleExportCsv}
       />
+
+      {/* 1.5 Anonymous Catering & Welfare Summary (PDPA-friendly aggregate view) */}
+      <ApplicantWelfareSummary applications={applications} loading={loading} />
 
       {/* 2. Filters & Search Bar */}
       <ApplicantsFilters

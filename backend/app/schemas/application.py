@@ -17,6 +17,8 @@ class ApplicationResponse(BaseModel):
     job_poster_url: Optional[str] = None
     application_date: datetime
     status: str
+    religion: Optional[str] = None
+    allergies: Optional[str] = None
     evaluation: Optional[EvaluationResponse] = None
 
     @field_serializer("application_date")

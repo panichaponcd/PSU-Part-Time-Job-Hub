@@ -12,7 +12,7 @@ from app.dependencies import get_current_user
 
 router = APIRouter(prefix="/api/applications", tags=["Applications"])
 
-def _format_application_response(app: Application) -> ApplicationResponse:
+def _format_application_response(app: Application, include_welfare: bool = False) -> ApplicationResponse:
     eval_resp = None
     if app.evaluation:
         eval_resp = EvaluationResponse(
@@ -39,6 +39,8 @@ def _format_application_response(app: Application) -> ApplicationResponse:
         job_poster_url=app.job.poster_image_url if app.job else None,
         application_date=app.application_date,
         status=app.status,
+        religion=(app.student.religion if (include_welfare and app.student) else None),
+        allergies=(app.student.allergies if (include_welfare and app.student) else None),
         evaluation=eval_resp
     )
 
@@ -62,7 +64,7 @@ def list_applications(
         query = query.filter(Application.student_id == current_user.student_profile.id)
 
     apps = query.order_by(Application.application_date.desc()).all()
-    return [_format_application_response(a) for a in apps]
+    return [_format_application_response(a, include_welfare=is_staff) for a in apps]
 
 
 @router.post("/", response_model=ApplicationResponse, status_code=status.HTTP_201_CREATED)
