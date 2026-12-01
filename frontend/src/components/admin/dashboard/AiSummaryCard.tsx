@@ -56,10 +56,10 @@ export function AiSummaryCard({
       {isVisible && (
         <motion.div
           key="ai-summary-panel"
-          initial={{ opacity: 0, height: 0, y: -8 }}
-          animate={{ opacity: 1, height: 'auto', y: 0 }}
-          exit={{ opacity: 0, height: 0, y: -8 }}
-          transition={{ duration: 0.25, ease: 'easeOut' }}
+          initial={{ opacity: 0, height: 0, marginTop: 0 }}
+          animate={{ opacity: 1, height: 'auto', marginTop: 24 }}
+          exit={{ opacity: 0, height: 0, marginTop: 0 }}
+          transition={{ duration: 0.25, ease: 'easeInOut' }}
           className="overflow-hidden"
         >
           <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl p-5 sm:p-6 shadow-xl border border-sky-200/80 dark:border-sky-800/60 space-y-4">
