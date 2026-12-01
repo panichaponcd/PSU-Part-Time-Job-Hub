@@ -7,6 +7,8 @@ import {
   StatCardsGroup,
   FacultyChart,
   JobDistributionChart,
+  AiSummaryCard,
+  AiSummaryData,
 } from '../../components/admin/dashboard';
 
 function AdminDashboard() {
@@ -18,9 +20,19 @@ function AdminDashboard() {
   const [termFilter, setTermFilter] = useState('all');
   const [jobTypeFilter, setJobTypeFilter] = useState('all');
 
+  const [aiSummary, setAiSummary] = useState<AiSummaryData | null>(null);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
+
   useEffect(() => {
     fetchData();
   }, []);
+
+  // Clear stale AI summary whenever filter criteria change
+  useEffect(() => {
+    setAiSummary(null);
+    setAiError(null);
+  }, [yearFilter, termFilter, jobTypeFilter]);
 
   const fetchData = async () => {
     try {
@@ -137,10 +149,55 @@ function AdminDashboard() {
     });
   };
 
+  const scopeLabel = useMemo(() => {
+    const parts: string[] = [];
+    if (yearFilter !== 'all') parts.push(`Year ${yearFilter}`);
+    if (termFilter !== 'all') parts.push(`Term ${termFilter}`);
+    if (jobTypeFilter !== 'all') {
+      parts.push(jobTypeFilter.charAt(0).toUpperCase() + jobTypeFilter.slice(1).toLowerCase());
+    }
+    return parts.length > 0 ? parts.join(' • ') : 'All Years & Types';
+  }, [yearFilter, termFilter, jobTypeFilter]);
+
+  const handleGenerateAiSummary = async () => {
+    setAiLoading(true);
+    setAiError(null);
+    try {
+      const res = await apiRequest('/ai/dashboard-summary/', {
+        method: 'POST',
+        body: JSON.stringify({
+          year_filter: yearFilter,
+          term_filter: termFilter,
+          job_type_filter: jobTypeFilter,
+          active_jobs_count: filteredJobs.length,
+          total_applicants: filteredApps.length,
+          approved_placements: approvedCount,
+          total_budget: totalPay,
+          faculty_breakdown: facultyData,
+          job_distribution: pieData,
+        }),
+      });
+      if (!res.ok) {
+        throw new Error('Could not generate executive summary right now.');
+      }
+      const data: AiSummaryData = await res.json();
+      setAiSummary(data);
+    } catch (err: any) {
+      setAiError(err?.message || 'Failed to generate AI summary. Please try again.');
+    } finally {
+      setAiLoading(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
-      {/* 1. Header & PDF Export Action */}
-      <DashboardHeader onExportPDF={handleExportPDF} />
+      {/* 1. Header, AI Summary & PDF Export Actions */}
+      <DashboardHeader
+        onExportPDF={handleExportPDF}
+        onGenerateAiSummary={handleGenerateAiSummary}
+        aiLoading={aiLoading}
+        disabled={loading}
+      />
 
       {/* 2. Glassmorphic Filter Controls */}
       <DashboardFilters
@@ -152,6 +209,18 @@ function AdminDashboard() {
         setJobTypeFilter={setJobTypeFilter}
         onReset={resetFilters}
         isFiltered={isFiltered}
+      />
+
+      {/* 2.5 On-Demand AI Executive Summary Panel */}
+      <AiSummaryCard
+        summary={aiSummary}
+        loading={aiLoading}
+        error={aiError}
+        scopeLabel={scopeLabel}
+        onClose={() => {
+          setAiSummary(null);
+          setAiError(null);
+        }}
       />
 
       {/* 3. Stat Cards Row */}

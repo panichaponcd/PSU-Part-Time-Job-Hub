@@ -4,6 +4,7 @@ from app.routers.applications import router as applications_router
 from app.routers.students import router as students_router
 from app.routers.evaluations import router as evaluations_router
 from app.routers.line import router as line_router
+from app.routers.ai import router as ai_router
 
 __all__ = [
     "auth_router",
@@ -12,4 +13,5 @@ __all__ = [
     "students_router",
     "evaluations_router",
     "line_router",
+    "ai_router",
 ]
