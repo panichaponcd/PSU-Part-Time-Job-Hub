@@ -17,14 +17,14 @@ export function JobDeleteModal({
   isDeleting = false,
 }: JobDeleteModalProps) {
   return (
-    <Modal isOpen={jobId !== null} onClose={onClose} title="Deactivate Job Listing">
+    <Modal isOpen={jobId !== null} onClose={onClose} title="Deactivate Job Listing" maxWidth="max-w-lg">
       <div className="space-y-4">
         <div className="p-4 rounded-2xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/50 flex items-start gap-3">
           <div className="w-9 h-9 rounded-xl bg-rose-100 dark:bg-rose-900/60 text-rose-600 dark:text-rose-300 flex items-center justify-center shrink-0">
             <Trash2 className="w-4 h-4" />
           </div>
           <div>
-            <p className="text-xs sm:text-sm font-bold text-rose-900 dark:text-rose-200">
+            <p className="text-sm font-bold text-rose-900 dark:text-rose-200">
               Are you sure you want to deactivate this job posting?
             </p>
             {jobTitle && (
