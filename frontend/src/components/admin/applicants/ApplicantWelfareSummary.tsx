@@ -59,26 +59,26 @@ export function ApplicantWelfareSummary({
   if (loading) {
     return (
       <div
-        className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl p-5 sm:p-6 shadow-lg border border-white/60 dark:border-slate-800 space-y-3"
+        className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl p-5 sm:p-6 shadow-lg border border-white/60 dark:border-slate-800 space-y-4"
         aria-busy="true"
         aria-label="Loading catering and welfare summary"
       >
-        <div className="flex items-center justify-between">
-          <Skeleton className="h-4 w-52" />
-          <Skeleton className="h-3.5 w-64 hidden sm:block opacity-75" />
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <Skeleton className="h-5 w-60" />
+          <Skeleton className="h-4 w-72 hidden sm:block opacity-75" />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           <div className="space-y-2">
-            <Skeleton className="h-3 w-36" />
+            <Skeleton className="h-5 w-40" />
             <div className="flex flex-wrap gap-2">
-              <Skeleton className="h-7 w-28 rounded-full" />
-              <Skeleton className="h-7 w-24 rounded-full" />
+              <Skeleton className="h-[30px] w-32 rounded-full" />
+              <Skeleton className="h-[30px] w-24 rounded-full" />
             </div>
           </div>
           <div className="space-y-2">
-            <Skeleton className="h-3 w-40" />
+            <Skeleton className="h-5 w-44" />
             <div className="flex flex-wrap gap-2">
-              <Skeleton className="h-7 w-32 rounded-full" />
+              <Skeleton className="h-[30px] w-36 rounded-full" />
             </div>
           </div>
         </div>

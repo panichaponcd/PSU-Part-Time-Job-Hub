@@ -18,3 +18,14 @@ export const RELIGION_OPTIONS = [
   'Sikhism',
   'Other / Prefer not to say',
 ] as const;
+
+export const DIETARY_PRESET_OPTIONS = [
+  'Seafood',
+  'Peanuts',
+  'Dairy',
+  'No Beef',
+  'No Pork',
+  'Vegetarian',
+  'Eggs',
+  'Gluten',
+] as const;

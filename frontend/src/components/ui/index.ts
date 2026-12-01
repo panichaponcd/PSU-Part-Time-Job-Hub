@@ -15,3 +15,4 @@ export { default as BackToTop } from './BackToTop';
 export * from './Toast';
 export * from './AlertBanner';
 export * from './GoogleSignInButton';
+export * from './TagPickerInput';
