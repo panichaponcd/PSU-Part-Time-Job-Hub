@@ -198,10 +198,6 @@ export function Profile() {
     });
   };
 
-  if (loading) {
-    return <ProfileSkeleton />;
-  }
-
   const avatarInitial =
     profileData?.first_name?.charAt(0).toUpperCase() ||
     user?.username?.charAt(0).toUpperCase() ||
@@ -218,6 +214,9 @@ export function Profile() {
       />
 
       <PageTransition>
+        {loading ? (
+          <ProfileSkeleton />
+        ) : (
         <main className="relative z-10 pt-4 sm:pt-6 pb-12 sm:pb-16 px-6 max-w-[1440px] mx-auto w-full space-y-6 sm:space-y-8">
           {showOnboardingBanner && (
             <AlertBanner
@@ -277,6 +276,7 @@ export function Profile() {
             }}
           />
         </main>
+        )}
       </PageTransition>
 
       {/* Performance Evaluation Sheet Modal */}

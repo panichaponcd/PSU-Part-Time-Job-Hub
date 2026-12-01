@@ -1,4 +1,3 @@
-import AppBackground from './AppBackground';
 import GlassCard from './GlassCard';
 
 export interface SkeletonProps {
@@ -10,7 +9,7 @@ export function Skeleton({ className = '' }: SkeletonProps) {
   return (
     <div
       aria-hidden="true"
-      className={`animate-pulse rounded-lg bg-slate-200/80 dark:bg-slate-800 ${className}`}
+      className={`animate-pulse rounded-lg bg-slate-300/75 dark:bg-slate-700/80 ${className}`}
     />
   );
 }
@@ -65,38 +64,38 @@ export function JobCardGridSkeleton({ count = 12 }: { count?: number }) {
 export function DashboardSkeleton() {
   return (
     <div className="space-y-6" aria-busy="true" aria-label="Loading dashboard metrics">
-      {/* 4 Stat Cards */}
+      {/* 4 Stat Cards (height-matched to StatCardsGroup) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
-            className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl p-5 sm:p-6 shadow-xl border border-white/60 dark:border-slate-800 space-y-4"
+            className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl p-5 sm:p-6 shadow-xl border border-white/60 dark:border-slate-800 flex flex-col justify-between"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between mb-3">
               <Skeleton className="w-12 h-12 rounded-2xl" />
               <Skeleton className="h-5 w-20 rounded-full" />
             </div>
-            <div className="space-y-2">
-              <Skeleton className="h-8 w-24" />
-              <Skeleton className="h-3 w-32" />
-              <Skeleton className="h-3 w-28 opacity-70" />
+            <div>
+              <Skeleton className="h-[30px] w-24" />
+              <Skeleton className="h-5 w-32 mt-1.5" />
+              <Skeleton className="h-5 w-28 mt-1 opacity-75" />
             </div>
           </div>
         ))}
       </div>
 
-      {/* 2 Chart Cards */}
+      {/* 2 Chart Cards (height-matched to FacultyChart & JobDistributionChart) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {[1, 2].map((i) => (
           <div
             key={i}
-            className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl p-6 sm:p-7 shadow-xl border border-white/60 dark:border-slate-800 space-y-5"
+            className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl p-6 sm:p-7 shadow-xl border border-white/60 dark:border-slate-800 flex flex-col justify-between"
           >
-            <div className="space-y-2">
+            <div className="mb-4 space-y-1.5">
               <Skeleton className="h-4 w-44" />
-              <Skeleton className="h-3 w-64 opacity-70" />
+              <Skeleton className="h-3 w-64 opacity-75" />
             </div>
-            <Skeleton className="h-[220px] w-full rounded-2xl" />
+            <Skeleton className="h-[256px] w-full rounded-2xl mb-4" />
             <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
               <Skeleton className="h-3 w-36" />
               <Skeleton className="h-3 w-20" />
@@ -120,9 +119,9 @@ export function TableListSkeleton({
     <div aria-busy="true" aria-label="Loading records">
       {/* Desktop Table Skeleton (lg+) */}
       <div className="hidden lg:block bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl shadow-xl border border-white/60 dark:border-slate-800 overflow-hidden">
-        <div className="px-6 py-4 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-800 grid gap-4" style={{ gridTemplateColumns: `2fr repeat(${Math.max(columns - 1, 1)}, 1fr)` }}>
+        <div className="px-6 py-4 bg-slate-50/80 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-800 grid gap-4 items-center" style={{ gridTemplateColumns: `2fr repeat(${Math.max(columns - 1, 1)}, 1fr)` }}>
           {Array.from({ length: columns }).map((_, idx) => (
-            <Skeleton key={idx} className="h-3 w-20" />
+            <Skeleton key={idx} className="h-5 w-20" />
           ))}
         </div>
         <div className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -220,45 +219,50 @@ export function FormCardSkeleton({ withBreadcrumb = false }: { withBreadcrumb?: 
   );
 }
 
-/** Full-page 2-column Job Detail skeleton matching JobDetail.tsx geometry. */
+/** Inner 2-column Job Detail skeleton (renders inside JobDetail's persistent AppBackground). */
 export function JobDetailSkeleton() {
   return (
-    <div
-      className="relative min-h-[calc(100vh-72px)] w-full overflow-hidden flex flex-col justify-start"
+    <main
+      className="relative z-10 pt-4 sm:pt-6 pb-12 sm:pb-16 px-6 max-w-[1600px] mx-auto w-full"
       aria-busy="true"
       aria-label="Loading job details"
     >
-      <AppBackground />
-      <main className="relative z-10 pt-4 sm:pt-6 pb-12 sm:pb-16 px-6 max-w-[1600px] mx-auto w-full">
-        <GlassCard variant="container" className="space-y-6">
-          <div className="space-y-3">
-            <Skeleton className="h-9 w-32 rounded-full" />
-            <div className="flex items-center gap-2">
+      <GlassCard variant="container">
+          {/* Header: Back button, badges, title */}
+          <div className="mb-8 space-y-3">
+            <Skeleton className="h-9 w-32 rounded-xl" />
+            <div className="flex items-center gap-2 pt-1">
               <Skeleton className="h-5 w-16 rounded-full" />
-              <Skeleton className="h-5 w-28 rounded-full" />
+              <Skeleton className="h-5 w-32 rounded-full" />
             </div>
             <Skeleton className="h-8 w-2/3 max-w-xl" />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
-            {/* Left Detail Column */}
-            <div className="lg:col-span-7 xl:col-span-8 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left Detail Column (exact lg:col-span-7) */}
+            <div className="lg:col-span-7 space-y-6">
+              {/* Quick Specs Card (5 items = 3 rows) */}
               <div className="rounded-2xl border border-slate-100 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="flex items-start gap-3">
+                {[1, 2, 3, 4, 5].map((i) => (
+                  <div key={i} className={`flex items-start gap-3 ${i === 5 ? 'sm:col-span-2' : ''}`}>
                     <Skeleton className="w-9 h-9 rounded-xl shrink-0" />
-                    <div className="space-y-2 flex-1">
-                      <Skeleton className="h-3 w-20" />
-                      <Skeleton className="h-4 w-32" />
+                    <div className="space-y-1.5 flex-1">
+                      <Skeleton className="h-3.5 w-24" />
+                      <Skeleton className="h-4 w-36" />
                     </div>
                   </div>
                 ))}
               </div>
-              <div className="rounded-2xl border border-slate-100 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 p-5 sm:p-6 space-y-3">
-                <Skeleton className="h-5 w-36" />
-                <Skeleton className="h-12 w-full rounded-xl" />
-                <Skeleton className="h-12 w-full rounded-xl" />
+
+              {/* Work Schedule Card */}
+              <div className="rounded-2xl border border-slate-100 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 p-5 sm:p-6 space-y-4">
+                <div className="pb-3 border-b border-slate-100 dark:border-slate-800">
+                  <Skeleton className="h-5 w-36" />
+                </div>
+                <Skeleton className="h-14 w-full rounded-xl" />
               </div>
+
+              {/* Job Description Card */}
               <div className="rounded-2xl border border-slate-100 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 p-5 sm:p-6 space-y-3">
                 <Skeleton className="h-5 w-40" />
                 <Skeleton className="h-4 w-full" />
@@ -267,69 +271,80 @@ export function JobDetailSkeleton() {
               </div>
             </div>
 
-            {/* Right Poster & Apply Sidebar */}
-            <div className="lg:col-span-5 xl:col-span-4">
+            {/* Right Poster & Apply Sidebar (exact lg:col-span-5) */}
+            <div className="lg:col-span-5 space-y-6">
               <div className="rounded-2xl border border-slate-100 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 p-5 sm:p-6 space-y-5">
-                <Skeleton className="h-52 w-full rounded-2xl" />
-                <div className="space-y-2.5">
-                  <Skeleton className="h-4 w-full" />
-                  <Skeleton className="h-4 w-2/3" />
+                <Skeleton className="aspect-[16/10] w-full rounded-2xl" />
+                <div className="flex items-center justify-between pt-1">
+                  <Skeleton className="h-4 w-28" />
+                  <Skeleton className="h-6 w-20 rounded-lg" />
                 </div>
-                <Skeleton className="h-2.5 w-full rounded-full" />
+                <div className="space-y-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+                  <Skeleton className="h-3 w-20" />
+                  <Skeleton className="h-4 w-48" />
+                  <Skeleton className="h-3.5 w-32 opacity-75" />
+                </div>
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <Skeleton className="h-3.5 w-32" />
+                    <Skeleton className="h-4 w-20" />
+                  </div>
+                  <Skeleton className="h-2.5 w-full rounded-full" />
+                  <div className="flex items-center justify-between">
+                    <Skeleton className="h-3 w-16" />
+                    <Skeleton className="h-3 w-28" />
+                  </div>
+                </div>
                 <Skeleton className="h-12 w-full rounded-2xl" />
               </div>
             </div>
           </div>
         </GlassCard>
       </main>
-    </div>
   );
 }
 
-/** Full-page Student Profile skeleton matching Profile.tsx geometry. */
+/** Inner Student Profile skeleton (renders inside Profile's persistent AppBackground). */
 export function ProfileSkeleton() {
   return (
-    <div
-      className="relative min-h-[calc(100vh-72px)] w-full overflow-hidden flex flex-col justify-start"
+    <main
+      className="relative z-10 pt-4 sm:pt-6 pb-12 sm:pb-16 px-6 max-w-[1440px] mx-auto w-full space-y-6 sm:space-y-8"
       aria-busy="true"
       aria-label="Loading student profile"
     >
-      <AppBackground />
-      <main className="relative z-10 pt-4 sm:pt-6 pb-12 sm:pb-16 px-6 max-w-[1440px] mx-auto w-full space-y-6 sm:space-y-8">
-        {/* Identity Header Card */}
-        <GlassCard variant="container" className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <Skeleton className="w-16 h-16 sm:w-20 sm:h-20 rounded-full shrink-0" />
-              <div className="space-y-2.5">
-                <Skeleton className="h-6 w-48" />
-                <Skeleton className="h-4 w-36" />
-                <Skeleton className="h-3.5 w-56 opacity-70" />
-              </div>
+      {/* Identity Header Card */}
+      <GlassCard variant="container" className="space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <Skeleton className="w-16 h-16 sm:w-20 sm:h-20 rounded-full shrink-0" />
+            <div className="space-y-2.5">
+              <Skeleton className="h-6 w-48" />
+              <Skeleton className="h-4 w-36" />
+              <Skeleton className="h-3.5 w-56 opacity-70" />
             </div>
-            <Skeleton className="h-10 w-32 rounded-xl" />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-            <Skeleton className="h-14 rounded-2xl" />
-            <Skeleton className="h-14 rounded-2xl" />
-            <Skeleton className="h-14 rounded-2xl" />
-          </div>
-        </GlassCard>
+          <Skeleton className="h-10 w-32 rounded-xl" />
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <Skeleton className="h-14 rounded-2xl" />
+          <Skeleton className="h-14 rounded-2xl" />
+          <Skeleton className="h-14 rounded-2xl" />
+        </div>
+      </GlassCard>
 
-        {/* Applications History Card */}
-        <GlassCard variant="container" className="space-y-4">
-          <div className="flex items-center justify-between">
-            <Skeleton className="h-6 w-44" />
-            <Skeleton className="h-5 w-24 rounded-full" />
-          </div>
-          <div className="space-y-3">
-            {[1, 2, 3].map((i) => (
-              <Skeleton key={i} className="h-20 w-full rounded-2xl" />
-            ))}
-          </div>
-        </GlassCard>
-      </main>
-    </div>
+      {/* Applications History Card */}
+      <GlassCard variant="container" className="space-y-4">
+        <div className="flex items-center justify-between">
+          <Skeleton className="h-6 w-44" />
+          <Skeleton className="h-5 w-24 rounded-full" />
+        </div>
+        <div className="space-y-3">
+          {[1, 2, 3].map((i) => (
+            <Skeleton key={i} className="h-20 w-full rounded-2xl" />
+          ))}
+        </div>
+      </GlassCard>
+    </main>
   );
 }
 

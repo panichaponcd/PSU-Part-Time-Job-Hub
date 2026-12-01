@@ -173,11 +173,7 @@ export function JobDetail() {
   const capacityPct = required > 0 ? Math.min(100, Math.round((applicants / required) * 100)) : 0;
   const remainingSeats = Math.max(0, required - applicants);
 
-  if (loading) {
-    return <JobDetailSkeleton />;
-  }
-
-  if (!job) {
+  if (!loading && !job) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4">
         <EmptyState
@@ -195,6 +191,9 @@ export function JobDetail() {
       <AppBackground />
 
       <PageTransition>
+        {loading || !job ? (
+          <JobDetailSkeleton />
+        ) : (
         <main className="relative z-10 pt-4 sm:pt-6 pb-12 sm:pb-16 px-6 max-w-[1600px] mx-auto w-full">
           {/* Main Glassmorphic Container (Stitch Baseline) */}
           <GlassCard variant="container">
@@ -292,6 +291,7 @@ export function JobDetail() {
             </div>
           </GlassCard>
         </main>
+        )}
       </PageTransition>
 
       {/* Confirmation Modal for Cancellation */}
@@ -303,7 +303,7 @@ export function JobDetail() {
         <div className="space-y-4">
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             Are you sure you want to cancel your application for{' '}
-            <strong className="text-slate-900 dark:text-white font-bold">{job.title}</strong>? Your allocated slot will be released back to other students.
+            <strong className="text-slate-900 dark:text-white font-bold">{job?.title}</strong>? Your allocated slot will be released back to other students.
           </p>
           <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
             <button
