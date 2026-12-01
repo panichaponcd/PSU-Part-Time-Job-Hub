@@ -1,7 +1,11 @@
 import { FC, FormEvent } from 'react';
 import { Pencil, Loader2 } from 'lucide-react';
-import { Select } from '../ui';
-import { PSU_FACULTIES, RELIGION_OPTIONS } from '../../constants/faculties';
+import { Select, TagPickerInput } from '../ui';
+import {
+  PSU_FACULTIES,
+  RELIGION_OPTIONS,
+  DIETARY_PRESET_OPTIONS,
+} from '../../constants/faculties';
 
 interface StudentProfileFormProps {
   formData: any;
@@ -116,15 +120,15 @@ export const StudentProfileForm: FC<StudentProfileFormProps> = ({
         </div>
 
         <div className="sm:col-span-2">
-          <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-1.5">
+          <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-2">
             Diet &amp; Allergies / Special Conditions
           </label>
-          <input
-            type="text"
+          <TagPickerInput
+            presets={DIETARY_PRESET_OPTIONS}
             value={formData.allergies || ''}
-            onChange={(e) => onChange({ ...formData, allergies: e.target.value })}
-            placeholder="e.g. Halal, Vegetarian, Peanut allergy, etc."
-            className="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-psu-navy focus:outline-none transition-colors"
+            onChange={(val) => onChange({ ...formData, allergies: val })}
+            otherLabel="Other / Custom Allergy or Dietary Note (optional)"
+            otherPlaceholder="e.g. Crustaceans, Sesame, MSG, Spicy food..."
           />
         </div>
       </div>
