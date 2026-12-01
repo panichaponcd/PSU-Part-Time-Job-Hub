@@ -14,19 +14,19 @@ function StatCard({ icon, label, value, sub, badgeText, variant }: StatCardProps
   const variantStyles = {
     blue: {
       container: 'bg-blue-50/80 dark:bg-blue-950/40 border-blue-200/60 dark:border-blue-900/60 text-[#006398] dark:text-blue-300',
-      badge: 'bg-blue-100 dark:bg-blue-900/50 text-[#006398] dark:text-blue-200',
+      badge: 'bg-blue-100/80 dark:bg-blue-900/50 text-[#006398] dark:text-blue-200 border border-blue-200/80 dark:border-blue-800/60',
     },
     sky: {
       container: 'bg-sky-50/80 dark:bg-sky-950/40 border-sky-200/60 dark:border-sky-900/60 text-sky-600 dark:text-sky-400',
-      badge: 'bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300',
+      badge: 'bg-sky-100/80 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/60',
     },
     emerald: {
       container: 'bg-emerald-50/80 dark:bg-emerald-950/40 border-emerald-200/60 dark:border-emerald-900/60 text-emerald-600 dark:text-emerald-400',
-      badge: 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300',
+      badge: 'bg-emerald-100/80 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/60',
     },
     amber: {
       container: 'bg-amber-50/80 dark:bg-amber-950/40 border-amber-200/60 dark:border-amber-900/60 text-amber-600 dark:text-amber-400',
-      badge: 'bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300',
+      badge: 'bg-amber-100/80 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60',
     },
   };
 
