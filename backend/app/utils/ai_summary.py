@@ -133,6 +133,7 @@ def generate_dashboard_ai_summary(metrics: Dict[str, Any]) -> Dict[str, Any]:
     scope = _format_scope(metrics)
     system_instruction = (
         "You are an analytics reporting assistant for Student Affairs at Prince of Songkla University, Phuket Campus. "
+        "Write all output strictly in English. "
         "Summarize ONLY the anonymized aggregate numbers provided in JSON. "
         "Do NOT invent statistics, do NOT guess student schedules or external causes, and do NOT give generic advice. "
         "Return strict JSON with exactly two keys: "

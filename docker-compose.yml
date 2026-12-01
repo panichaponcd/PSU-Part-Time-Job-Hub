@@ -31,7 +31,7 @@ services:
       - LINE_GROUP_ID=${LINE_GROUP_ID:-}
       - PUBLIC_WEB_URL=${PUBLIC_WEB_URL:-https://budget-dorm-server.tail6de02b.ts.net}
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
-      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-flash-lite-latest}
     depends_on:
       db:
         condition: service_healthy
