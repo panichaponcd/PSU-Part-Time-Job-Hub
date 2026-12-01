@@ -75,6 +75,7 @@ export function JobDistributionChart({ data, totalJobs }: JobDistributionChartPr
                     ))}
                   </Pie>
                   <Tooltip
+                    isAnimationActive={false}
                     wrapperStyle={{ zIndex: 50 }}
                     content={({ active, payload }) => {
                       if (active && payload && payload.length) {
