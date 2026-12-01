@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import apiRequest from '../../utils/api';
-import { Toast, ToastVariant } from '../../components/ui';
+import { Toast, ToastVariant, TableListSkeleton } from '../../components/ui';
 import {
   JobManagementHeader,
   JobManagementFilters,
@@ -196,9 +196,7 @@ function AdminJobs() {
 
       {/* 3. Job Listings Display */}
       {loading ? (
-        <div className="bg-white/90 dark:bg-slate-900/90 rounded-3xl p-16 text-center text-slate-500 font-bold animate-pulse">
-          Fetching job postings...
-        </div>
+        <TableListSkeleton rows={6} columns={6} />
       ) : filteredJobs.length === 0 ? (
         <div className="bg-white/90 dark:bg-slate-900/90 rounded-3xl p-16 text-center border border-white/60 dark:border-slate-800 shadow-md">
           <p className="text-base font-bold text-slate-700 dark:text-slate-300">

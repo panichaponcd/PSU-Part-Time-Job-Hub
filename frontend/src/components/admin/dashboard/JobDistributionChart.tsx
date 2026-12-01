@@ -46,50 +46,54 @@ export function JobDistributionChart({ data, totalJobs }: JobDistributionChartPr
         <div className="flex flex-col sm:flex-row items-center justify-center gap-6 py-4 flex-1">
           {/* Donut graphic */}
           <div className="relative w-48 h-48 flex items-center justify-center shrink-0">
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={data}
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={55}
-                  outerRadius={80}
-                  paddingAngle={5}
-                  dataKey="value"
-                >
-                  {data.map((_, index) => (
-                    <Cell
-                      key={`cell-${index}`}
-                      fill={DONUT_COLORS[index % DONUT_COLORS.length]}
-                    />
-                  ))}
-                </Pie>
-                <Tooltip
-                  content={({ active, payload }) => {
-                    if (active && payload && payload.length) {
-                      const item = payload[0].payload as JobDistributionItem;
-                      return (
-                        <div className="bg-slate-900 text-white rounded-xl shadow-xl px-3 py-2 text-xs border border-slate-700">
-                          <p className="font-bold">{item.name}</p>
-                          <p className="text-slate-200 mt-0.5">
-                            {item.value} listings ({item.percentage}%)
-                          </p>
-                        </div>
-                      );
-                    }
-                    return null;
-                  }}
-                />
-              </PieChart>
-            </ResponsiveContainer>
-            {/* Donut Center Count */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+            {/* Donut Center Count (underneath tooltip layer) */}
+            <div className="absolute inset-0 z-0 flex flex-col items-center justify-center text-center pointer-events-none">
               <span className="text-2xl font-extrabold text-slate-900 dark:text-white leading-none">
                 {totalJobs}
               </span>
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">
                 Total Jobs
               </span>
+            </div>
+            <div className="relative z-10 w-full h-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={data}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={55}
+                    outerRadius={80}
+                    paddingAngle={5}
+                    dataKey="value"
+                  >
+                    {data.map((_, index) => (
+                      <Cell
+                        key={`cell-${index}`}
+                        fill={DONUT_COLORS[index % DONUT_COLORS.length]}
+                      />
+                    ))}
+                  </Pie>
+                  <Tooltip
+                    isAnimationActive={false}
+                    wrapperStyle={{ zIndex: 50 }}
+                    content={({ active, payload }) => {
+                      if (active && payload && payload.length) {
+                        const item = payload[0].payload as JobDistributionItem;
+                        return (
+                          <div className="bg-slate-900 text-white rounded-xl shadow-xl px-3 py-2 text-xs border border-slate-700 whitespace-nowrap">
+                            <p className="font-bold">{item.name}</p>
+                            <p className="text-slate-200 mt-0.5">
+                              {item.value} listings ({item.percentage}%)
+                            </p>
+                          </div>
+                        );
+                      }
+                      return null;
+                    }}
+                  />
+                </PieChart>
+              </ResponsiveContainer>
             </div>
           </div>
 

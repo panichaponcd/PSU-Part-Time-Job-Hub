@@ -1,8 +1,9 @@
 import { useState, useEffect, ChangeEvent, FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { CheckCircle2, AlertCircle, Loader2, Send } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Send } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import apiRequest from '../../utils/api';
+import { FormCardSkeleton } from '../../components/ui';
 import {
   JobFormBreadcrumb,
   JobFormHeader,
@@ -254,14 +255,7 @@ export function AdminJobForm() {
   };
 
   if (loading) {
-    return (
-      <div className="flex flex-col items-center justify-center py-28 gap-3">
-        <Loader2 className="w-8 h-8 text-psu-blue animate-spin" />
-        <span className="text-xs font-bold text-slate-500 uppercase tracking-widest animate-pulse">
-          Loading Job Details...
-        </span>
-      </div>
-    );
+    return <FormCardSkeleton withBreadcrumb />;
   }
 
   return (

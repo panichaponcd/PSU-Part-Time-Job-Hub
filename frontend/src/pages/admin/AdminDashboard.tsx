@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import apiRequest from '../../utils/api';
 import { generateDashboardReport } from '../../utils/dashboardPdf';
+import { DashboardSkeleton } from '../../components/ui';
 import {
   DashboardHeader,
   DashboardFilters,
@@ -263,9 +264,7 @@ function AdminDashboard() {
 
       {/* 3. Stat Cards Row */}
       {loading ? (
-        <div className="bg-white/90 dark:bg-slate-900/90 rounded-3xl p-12 text-center text-slate-500 font-bold animate-pulse">
-          Fetching live metrics...
-        </div>
+        <DashboardSkeleton />
       ) : (
         <>
           <StatCardsGroup

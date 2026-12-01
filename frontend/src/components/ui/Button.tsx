@@ -14,7 +14,7 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary: 'bg-psu-navy hover:bg-[#003c71] text-white shadow-sm dark:bg-psu-blue dark:hover:bg-psu-navy font-heading',
-  secondary: 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 font-heading',
+  secondary: 'bg-slate-200/60 text-slate-700 hover:bg-slate-200 border border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:border-slate-600 font-heading',
   danger: 'bg-rose-600 text-white hover:bg-rose-700 shadow-sm font-heading',
   outline: 'border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 font-heading',
   ghost: 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-heading',

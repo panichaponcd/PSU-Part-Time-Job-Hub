@@ -59,6 +59,8 @@ export function FacultyChart({ data }: FacultyChartProps) {
                 axisLine={false}
               />
               <Tooltip
+                isAnimationActive={false}
+                wrapperStyle={{ zIndex: 50 }}
                 cursor={{ fill: 'rgba(0, 99, 152, 0.05)' }}
                 content={({ active, payload }) => {
                   if (active && payload && payload.length) {

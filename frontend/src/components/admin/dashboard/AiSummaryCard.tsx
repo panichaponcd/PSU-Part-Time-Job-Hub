@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Copy, Check, X, ShieldCheck } from 'lucide-react';
+import { Button, TextLinesSkeleton } from '../../ui';
 
 export interface AiSummaryData {
   overview: string;
@@ -56,13 +57,13 @@ export function AiSummaryCard({
       {isVisible && (
         <motion.div
           key="ai-summary-panel"
-          initial={{ opacity: 0, height: 0, y: -8 }}
-          animate={{ opacity: 1, height: 'auto', y: 0 }}
-          exit={{ opacity: 0, height: 0, y: -8 }}
-          transition={{ duration: 0.25, ease: 'easeOut' }}
+          initial={{ opacity: 0, height: 0, marginTop: 0 }}
+          animate={{ opacity: 1, height: 'auto', marginTop: 24 }}
+          exit={{ opacity: 0, height: 0, marginTop: 0 }}
+          transition={{ duration: 0.25, ease: 'easeInOut' }}
           className="overflow-hidden"
         >
-          <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl p-5 sm:p-6 shadow-xl border border-sky-200/80 dark:border-sky-800/60 space-y-4">
+          <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl p-5 sm:p-6 shadow-xl border border-sky-200/80 dark:border-sky-800/60 space-y-4">
       {/* Header Row */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-2.5">
@@ -74,7 +75,7 @@ export function AiSummaryCard({
               <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight">
                 AI Executive Summary
               </h2>
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100/90 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200/90 dark:border-slate-700/70">
                 {scopeLabel}
               </span>
               {summary && (
@@ -82,7 +83,7 @@ export function AiSummaryCard({
                   className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
                     summary.source === 'gemini'
                       ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/60'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                      : 'bg-slate-100/90 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200/90 dark:border-slate-700/70'
                   }`}
                 >
                   {summary.source === 'gemini' ? summary.model : 'Instant Summary'}
@@ -99,10 +100,12 @@ export function AiSummaryCard({
 
         <div className="flex items-center gap-2">
           {summary && !loading && (
-            <button
+            <Button
               type="button"
+              variant="secondary"
+              size="sm"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+              className="rounded-xl font-bold"
             >
               {copied ? (
                 <>
@@ -115,7 +118,7 @@ export function AiSummaryCard({
                   <span>Copy Brief</span>
                 </>
               )}
-            </button>
+            </Button>
           )}
           <button
             type="button"
@@ -130,15 +133,7 @@ export function AiSummaryCard({
 
       {/* Body Content */}
       {loading && !summary ? (
-        <div className="space-y-3 animate-pulse py-1">
-          <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-11/12" />
-          <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-4/5" />
-          <div className="pt-2 space-y-2">
-            <div className="h-3.5 bg-slate-100 dark:bg-slate-800/70 rounded w-3/4" />
-            <div className="h-3.5 bg-slate-100 dark:bg-slate-800/70 rounded w-2/3" />
-            <div className="h-3.5 bg-slate-100 dark:bg-slate-800/70 rounded w-4/5" />
-          </div>
-        </div>
+        <TextLinesSkeleton />
       ) : error ? (
         <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-900/60 text-xs text-rose-700 dark:text-rose-300 font-medium">
           {error}

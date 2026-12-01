@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { Briefcase, RefreshCw } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import JobCard from '../components/JobCard';
-import { AppBackground, GlassCard, EmptyState } from '../components/ui';
+import { AppBackground, GlassCard, EmptyState, JobCardGridSkeleton } from '../components/ui';
 import { JobFilterToolbar } from '../components/jobs';
 import Placeholder from '../assets/placeholder-image.jpg';
 import { api } from '../utils/api';
@@ -117,22 +117,7 @@ function Jobs() {
 
             {/* Content Area: Loading / Grid / Empty State */}
             {loading ? (
-              /* Loading Skeletons */
-              <div className="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-5 sm:gap-6">
-                {[1, 2, 3, 4, 5, 6].map((i) => (
-                  <div
-                    key={i}
-                    className="rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900/60 overflow-hidden shadow-sm animate-pulse flex flex-col h-[340px]"
-                  >
-                    <div className="h-44 bg-slate-200 dark:bg-slate-800" />
-                    <div className="p-4 space-y-3 flex-1">
-                      <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-3/4" />
-                      <div className="h-3 bg-slate-200 dark:bg-slate-800 rounded w-1/2" />
-                      <div className="h-3 bg-slate-200 dark:bg-slate-800 rounded w-2/3" />
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <JobCardGridSkeleton count={12} />
             ) : filteredJobs.length > 0 ? (
               /* Job Directory Grid */
               <div className="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-5 sm:gap-6">

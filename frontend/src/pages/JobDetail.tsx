@@ -1,13 +1,14 @@
 import { useState, useEffect, SyntheticEvent } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Clock, AlertCircle, Loader2 } from 'lucide-react';
+import { Clock, AlertCircle, Loader2, Pencil } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import PageTransition from '../components/PageTransition';
 import placeholder from '../assets/placeholder-image.jpg';
 import {
   AppBackground,
+  Button,
   GlassCard,
-  LoadingState,
+  JobDetailSkeleton,
   EmptyState,
   Modal,
 } from '../components/ui';
@@ -173,11 +174,7 @@ export function JobDetail() {
   const capacityPct = required > 0 ? Math.min(100, Math.round((applicants / required) * 100)) : 0;
   const remainingSeats = Math.max(0, required - applicants);
 
-  if (loading) {
-    return <LoadingState message="Loading job details..." />;
-  }
-
-  if (!job) {
+  if (!loading && !job) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4">
         <EmptyState
@@ -195,15 +192,32 @@ export function JobDetail() {
       <AppBackground />
 
       <PageTransition>
+        {loading || !job ? (
+          <JobDetailSkeleton />
+        ) : (
         <main className="relative z-10 pt-4 sm:pt-6 pb-12 sm:pb-16 px-6 max-w-[1600px] mx-auto w-full">
           {/* Main Glassmorphic Container (Stitch Baseline) */}
           <GlassCard variant="container">
-            {/* Header: Back navigation, title, badges */}
+            {/* Header: Back navigation, title, badges, and Admin Edit action */}
             <div className="mb-8">
               <JobDetailHeader
                 title={job.title}
                 status={job.status}
                 jobType={job.job_type}
+                rightAction={
+                  isAdmin() ? (
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => navigate(`/admin/jobs/${job.id}/edit`)}
+                      className="px-4 py-2 rounded-xl font-bold shadow-sm"
+                    >
+                      <Pencil className="w-3.5 h-3.5" />
+                      <span>Edit Job</span>
+                    </Button>
+                  ) : undefined
+                }
               />
             </div>
 
@@ -262,25 +276,14 @@ export function JobDetail() {
                   isOpen={job.isOpen}
                   jobStatus={job.status}
                   applying={applying}
+                  isAdmin={isAdmin()}
                   onApply={handleApply}
                   onCancelClick={() => setIsCancelModalOpen(true)}
+                  onViewApplicants={() => navigate(`/admin/jobs/${job.id}/applicants`)}
                   onImageError={handleImageError}
                   canSeePrivateDetails={canSeePrivateDetails}
                   lineGroupUrl={job.line_group_url}
                 />
-
-                {/* Admin Quick Action: Edit Post */}
-                {isAdmin() && (
-                  <div className="pt-2">
-                    <button
-                      type="button"
-                      onClick={() => navigate(`/admin/jobs/${job.id}/edit`)}
-                      className="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 font-bold text-xs rounded-xl transition flex items-center justify-center gap-2 cursor-pointer shadow-sm"
-                    >
-                      <span>Edit Job Posting (Admin)</span>
-                    </button>
-                  </div>
-                )}
 
                 {/* Error Banner */}
                 {applyError && (
@@ -292,6 +295,7 @@ export function JobDetail() {
             </div>
           </GlassCard>
         </main>
+        )}
       </PageTransition>
 
       {/* Confirmation Modal for Cancellation */}
@@ -303,7 +307,7 @@ export function JobDetail() {
         <div className="space-y-4">
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             Are you sure you want to cancel your application for{' '}
-            <strong className="text-slate-900 dark:text-white font-bold">{job.title}</strong>? Your allocated slot will be released back to other students.
+            <strong className="text-slate-900 dark:text-white font-bold">{job?.title}</strong>? Your allocated slot will be released back to other students.
           </p>
           <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
             <button
