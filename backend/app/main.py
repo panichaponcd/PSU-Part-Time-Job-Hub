@@ -13,7 +13,8 @@ from app.routers import (
     applications_router,
     students_router,
     evaluations_router,
-    line_router
+    line_router,
+    ai_router,
 )
 
 @asynccontextmanager
@@ -85,6 +86,7 @@ app.include_router(applications_router)
 app.include_router(students_router)
 app.include_router(evaluations_router)
 app.include_router(line_router)
+app.include_router(ai_router)
 
 @app.get("/")
 def root():

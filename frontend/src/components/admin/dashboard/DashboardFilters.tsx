@@ -8,16 +8,10 @@ export interface DashboardFiltersProps {
   setTermFilter: (val: string) => void;
   jobTypeFilter: string;
   setJobTypeFilter: (val: string) => void;
+  uniqueYears: string[];
   onReset: () => void;
   isFiltered: boolean;
 }
-
-const YEAR_OPTIONS: SelectOption[] = [
-  { value: 'all', label: 'All Academic Years' },
-  { value: '2026', label: 'Academic Year 2026 (2569)' },
-  { value: '2025', label: 'Academic Year 2025 (2568)' },
-  { value: '2024', label: 'Academic Year 2024 (2567)' },
-];
 
 const TERM_OPTIONS: SelectOption[] = [
   { value: 'all', label: 'All Terms' },
@@ -39,9 +33,19 @@ export function DashboardFilters({
   setTermFilter,
   jobTypeFilter,
   setJobTypeFilter,
+  uniqueYears,
   onReset,
   isFiltered,
 }: DashboardFiltersProps) {
+  const yearOptions: SelectOption[] = [
+    { value: 'all', label: 'All Academic Years' },
+    ...uniqueYears.map((y) => {
+      const num = Number(y);
+      const label = num > 2400 ? `Academic Year ${y} (${num - 543})` : `Academic Year ${y}`;
+      return { value: y, label };
+    }),
+  ];
+
   return (
     <div className="relative z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-2xl p-4 sm:p-5 shadow-lg border border-white/60 dark:border-slate-800 flex flex-wrap items-center gap-3">
       <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 mr-1 select-none">
@@ -50,17 +54,17 @@ export function DashboardFilters({
       </div>
 
       {/* Academic Year Custom Dropdown */}
-      <div className="flex-1 sm:flex-initial min-w-[200px]">
+      <div className="w-full sm:w-[260px] shrink-0">
         <Select
           value={yearFilter}
           onChange={setYearFilter}
-          options={YEAR_OPTIONS}
+          options={yearOptions}
           ariaLabel="Academic Year filter"
         />
       </div>
 
       {/* Academic Term Custom Dropdown */}
-      <div className="flex-1 sm:flex-initial min-w-[150px]">
+      <div className="w-full sm:w-[165px] shrink-0">
         <Select
           value={termFilter}
           onChange={setTermFilter}
@@ -70,7 +74,7 @@ export function DashboardFilters({
       </div>
 
       {/* Job Type Custom Dropdown */}
-      <div className="flex-1 sm:flex-initial min-w-[210px]">
+      <div className="w-full sm:w-[255px] shrink-0">
         <Select
           value={jobTypeFilter}
           onChange={setJobTypeFilter}
