@@ -276,8 +276,10 @@ export function JobDetail() {
                   isOpen={job.isOpen}
                   jobStatus={job.status}
                   applying={applying}
+                  isAdmin={isAdmin()}
                   onApply={handleApply}
                   onCancelClick={() => setIsCancelModalOpen(true)}
+                  onViewApplicants={() => navigate(`/admin/jobs/${job.id}/applicants`)}
                   onImageError={handleImageError}
                   canSeePrivateDetails={canSeePrivateDetails}
                   lineGroupUrl={job.line_group_url}

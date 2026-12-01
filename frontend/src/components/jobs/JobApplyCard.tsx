@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   ExternalLink,
   Loader2,
+  Users,
 } from 'lucide-react';
 import lineIcon from '../../assets/LINE_logo.svg';
 
@@ -26,8 +27,10 @@ interface JobApplyCardProps {
   isOpen: boolean;
   jobStatus: string;
   applying: boolean;
+  isAdmin?: boolean;
   onApply: () => void;
   onCancelClick: () => void;
+  onViewApplicants?: () => void;
   onImageError: (e: SyntheticEvent<HTMLImageElement, Event>) => void;
   canSeePrivateDetails: boolean;
   lineGroupUrl?: string;
@@ -48,8 +51,10 @@ export const JobApplyCard: FC<JobApplyCardProps> = ({
   isOpen,
   jobStatus,
   applying,
+  isAdmin = false,
   onApply,
   onCancelClick,
+  onViewApplicants,
   onImageError,
   canSeePrivateDetails,
   lineGroupUrl,
@@ -118,6 +123,26 @@ export const JobApplyCard: FC<JobApplyCardProps> = ({
 
       {/* Dynamic Action Buttons Block (Lifecycle States) */}
       <div className="space-y-3 pt-2">
+        {/* STAFF / ADMIN VIEW: Never allow staff to apply for student shifts */}
+        {isAdmin ? (
+          <div className="space-y-2.5">
+            {onViewApplicants && (
+              <button
+                type="button"
+                onClick={onViewApplicants}
+                className="w-full py-3.5 px-4 bg-psu-navy hover:bg-psu-blue text-white font-bold text-base rounded-xl shadow-md transition duration-200 flex items-center justify-center gap-2 active:scale-[0.99] cursor-pointer"
+              >
+                <Users className="w-5 h-5" />
+                <span>Manage Applicants</span>
+              </button>
+            )}
+            <p className="text-center text-xs text-slate-500 dark:text-slate-400 flex items-center justify-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              <span>Staff account — applications are restricted to students</span>
+            </p>
+          </div>
+        ) : (
+        <>
         {/* STATE 1: Before Applying (Open & Seats Available) */}
         {!applied && isOpen && remainingSeats > 0 && (
           <div className="space-y-3">
@@ -240,6 +265,8 @@ export const JobApplyCard: FC<JobApplyCardProps> = ({
               Applications are no longer being accepted for this position.
             </p>
           </div>
+        )}
+        </>
         )}
       </div>
 
