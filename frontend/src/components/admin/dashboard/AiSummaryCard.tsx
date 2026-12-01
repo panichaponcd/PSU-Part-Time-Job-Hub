@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Copy, Check, X, ShieldCheck } from 'lucide-react';
-import { TextLinesSkeleton } from '../../ui';
+import { Button, TextLinesSkeleton } from '../../ui';
 
 export interface AiSummaryData {
   overview: string;
@@ -100,10 +100,12 @@ export function AiSummaryCard({
 
         <div className="flex items-center gap-2">
           {summary && !loading && (
-            <button
+            <Button
               type="button"
+              variant="secondary"
+              size="sm"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200/60 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 transition-colors cursor-pointer"
+              className="rounded-xl font-bold"
             >
               {copied ? (
                 <>
@@ -116,7 +118,7 @@ export function AiSummaryCard({
                   <span>Copy Brief</span>
                 </>
               )}
-            </button>
+            </Button>
           )}
           <button
             type="button"

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import Badge from '../ui/Badge';
@@ -7,19 +7,21 @@ interface JobDetailHeaderProps {
   title: string;
   status: string;
   jobType?: string;
+  rightAction?: ReactNode;
 }
 
 export const JobDetailHeader: FC<JobDetailHeaderProps> = ({
   title,
   status,
   jobType,
+  rightAction,
 }) => {
   const navigate = useNavigate();
 
   return (
     <div className="space-y-4">
-      {/* Back Navigation Breadcrumb Link */}
-      <div className="flex items-center justify-between">
+      {/* Back Navigation & Quick Action Row */}
+      <div className="flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => navigate('/jobs')}
@@ -28,6 +30,7 @@ export const JobDetailHeader: FC<JobDetailHeaderProps> = ({
           <ArrowLeft className="w-4 h-4 mr-2 transform group-hover:-translate-x-1 transition-transform" />
           Back to Jobs
         </button>
+        {rightAction && <div className="shrink-0">{rightAction}</div>}
       </div>
 
       {/* Header & Title Area */}

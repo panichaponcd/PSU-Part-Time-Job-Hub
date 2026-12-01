@@ -245,28 +245,28 @@ export const JobApplyCard: FC<JobApplyCardProps> = ({
 
       {/* Official LINE Group Chat Card (Unlocked when applied or admin) */}
       {canSeePrivateDetails && lineGroupUrl && (
-        <div className="bg-emerald-50/60 dark:bg-emerald-950/30 rounded-2xl p-4 shadow-sm border border-emerald-200 dark:border-emerald-800/60 flex items-center gap-4">
-          <div className="p-2 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-emerald-100 dark:border-emerald-800 flex-shrink-0">
+        <a
+          href={lineGroupUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group bg-emerald-50/70 hover:bg-emerald-100/70 dark:bg-emerald-950/30 dark:hover:bg-emerald-900/40 rounded-2xl p-4 shadow-sm hover:shadow-md border border-emerald-200 hover:border-emerald-300 dark:border-emerald-800/60 dark:hover:border-emerald-700 flex items-center gap-4 transition-all cursor-pointer active:scale-[0.99]"
+        >
+          <div className="p-2 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-emerald-100 dark:border-emerald-800 flex-shrink-0 group-hover:scale-105 transition-transform">
             <img src={lineIcon} alt="LINE Official" className="w-10 h-10 object-contain" />
           </div>
           <div className="flex-grow space-y-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950/80 px-2 py-0.5 rounded-full">
+            <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-200/80 dark:border-emerald-800/60 px-2 py-0.5 rounded-full">
               Official Group
             </span>
             <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
               Join Shift Group Chat
             </div>
-            <a
-              href={lineGroupUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
-            >
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 group-hover:underline">
               <span>Open in LINE</span>
-              <ExternalLink className="w-3 h-3" />
-            </a>
+              <ExternalLink className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
+            </div>
           </div>
-        </div>
+        </a>
       )}
     </div>
   );

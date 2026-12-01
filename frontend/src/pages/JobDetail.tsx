@@ -1,11 +1,12 @@
 import { useState, useEffect, SyntheticEvent } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Clock, AlertCircle, Loader2 } from 'lucide-react';
+import { Clock, AlertCircle, Loader2, Pencil } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import PageTransition from '../components/PageTransition';
 import placeholder from '../assets/placeholder-image.jpg';
 import {
   AppBackground,
+  Button,
   GlassCard,
   JobDetailSkeleton,
   EmptyState,
@@ -197,12 +198,26 @@ export function JobDetail() {
         <main className="relative z-10 pt-4 sm:pt-6 pb-12 sm:pb-16 px-6 max-w-[1600px] mx-auto w-full">
           {/* Main Glassmorphic Container (Stitch Baseline) */}
           <GlassCard variant="container">
-            {/* Header: Back navigation, title, badges */}
+            {/* Header: Back navigation, title, badges, and Admin Edit action */}
             <div className="mb-8">
               <JobDetailHeader
                 title={job.title}
                 status={job.status}
                 jobType={job.job_type}
+                rightAction={
+                  isAdmin() ? (
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => navigate(`/admin/jobs/${job.id}/edit`)}
+                      className="px-4 py-2 rounded-xl font-bold shadow-sm"
+                    >
+                      <Pencil className="w-3.5 h-3.5" />
+                      <span>Edit Job</span>
+                    </Button>
+                  ) : undefined
+                }
               />
             </div>
 
@@ -267,19 +282,6 @@ export function JobDetail() {
                   canSeePrivateDetails={canSeePrivateDetails}
                   lineGroupUrl={job.line_group_url}
                 />
-
-                {/* Admin Quick Action: Edit Post */}
-                {isAdmin() && (
-                  <div className="pt-2">
-                    <button
-                      type="button"
-                      onClick={() => navigate(`/admin/jobs/${job.id}/edit`)}
-                      className="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 font-bold text-xs rounded-xl transition flex items-center justify-center gap-2 cursor-pointer shadow-sm"
-                    >
-                      <span>Edit Job Posting (Admin)</span>
-                    </button>
-                  </div>
-                )}
 
                 {/* Error Banner */}
                 {applyError && (
