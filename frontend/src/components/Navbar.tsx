@@ -106,7 +106,7 @@ function Navbar() {
         </Link>
 
         {/* Desktop Navigation Links & Actions */}
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-6">
           <nav className="flex items-center space-x-6 text-sm font-medium">
             <Link to="/" className={getLinkClasses('/')}>
               Home
@@ -287,7 +287,7 @@ function Navbar() {
         </div>
 
         {/* Mobile Right Controls: ThemeToggle + Hamburger Button */}
-        <div className="flex md:hidden items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
           <ThemeToggle />
           <button
             type="button"
@@ -312,7 +312,7 @@ function Navbar() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 top-[72px] bg-slate-950/60 dark:bg-black/75 backdrop-blur-sm z-40 md:hidden touch-none"
+              className="fixed inset-0 top-[72px] bg-slate-950/60 dark:bg-black/75 backdrop-blur-sm z-40 lg:hidden touch-none"
               aria-hidden="true"
             />
 
@@ -322,7 +322,7 @@ function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="fixed inset-x-0 top-[72px] z-50 md:hidden overflow-y-auto overscroll-contain max-h-[calc(100vh-72px)] bg-white dark:bg-[#0b132b] rounded-b-3xl border-b border-slate-200 dark:border-slate-800 shadow-xl px-5 py-5 transform-gpu will-change-[transform,opacity]"
+              className="fixed inset-x-0 top-[72px] z-50 lg:hidden overflow-y-auto overscroll-contain max-h-[calc(100vh-72px)] bg-white dark:bg-[#0b132b] rounded-b-3xl border-b border-slate-200 dark:border-slate-800 shadow-xl px-5 py-5 transform-gpu will-change-[transform,opacity]"
             >
               <div className="flex flex-col gap-1.5 pb-4">
                 {isLoggedIn() && (

@@ -41,7 +41,7 @@ export function ApplicantsCardList({
   const isJobCompleted = job?.status === 'COMPLETED';
 
   return (
-    <div className="block md:hidden space-y-3">
+    <div className="block lg:hidden space-y-3">
       {applications.map((app) => {
         const displayStatus = app.evaluation ? 'COMPLETED' : app.status;
 

@@ -19,7 +19,7 @@ export function JobsTable({
   announcingId = null,
 }: JobsTableProps) {
   return (
-    <div className="hidden md:block bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl shadow-xl border border-white/60 dark:border-slate-800 overflow-hidden">
+    <div className="hidden lg:block bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl shadow-xl border border-white/60 dark:border-slate-800 overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[720px] table-fixed text-left text-sm">
           <thead>
