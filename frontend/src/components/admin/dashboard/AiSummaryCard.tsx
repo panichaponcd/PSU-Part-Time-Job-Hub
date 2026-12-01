@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Copy, Check, X, ShieldCheck } from 'lucide-react';
 
 export interface AiSummaryData {
@@ -11,6 +12,7 @@ export interface AiSummaryData {
 }
 
 export interface AiSummaryCardProps {
+  isOpen: boolean;
   summary: AiSummaryData | null;
   loading: boolean;
   error: string | null;
@@ -19,6 +21,7 @@ export interface AiSummaryCardProps {
 }
 
 export function AiSummaryCard({
+  isOpen,
   summary,
   loading,
   error,
@@ -27,7 +30,7 @@ export function AiSummaryCard({
 }: AiSummaryCardProps) {
   const [copied, setCopied] = useState(false);
 
-  if (!loading && !summary && !error) return null;
+  const isVisible = isOpen && Boolean(loading || summary || error);
 
   const handleCopy = async () => {
     if (!summary) return;
@@ -49,7 +52,17 @@ export function AiSummaryCard({
   };
 
   return (
-    <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl p-5 sm:p-6 shadow-xl border border-sky-200/80 dark:border-sky-800/60 space-y-4">
+    <AnimatePresence initial={false}>
+      {isVisible && (
+        <motion.div
+          key="ai-summary-panel"
+          initial={{ opacity: 0, height: 0, y: -8 }}
+          animate={{ opacity: 1, height: 'auto', y: 0 }}
+          exit={{ opacity: 0, height: 0, y: -8 }}
+          transition={{ duration: 0.25, ease: 'easeOut' }}
+          className="overflow-hidden"
+        >
+          <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl p-5 sm:p-6 shadow-xl border border-sky-200/80 dark:border-sky-800/60 space-y-4">
       {/* Header Row */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-2.5">
@@ -116,7 +129,7 @@ export function AiSummaryCard({
       </div>
 
       {/* Body Content */}
-      {loading ? (
+      {loading && !summary ? (
         <div className="space-y-3 animate-pulse py-1">
           <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-11/12" />
           <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-4/5" />
@@ -131,7 +144,7 @@ export function AiSummaryCard({
           {error}
         </div>
       ) : summary ? (
-        <div className="space-y-3.5">
+        <div className={`space-y-3.5 transition-opacity duration-200 ${loading ? 'opacity-60' : 'opacity-100'}`}>
           <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
             {summary.overview}
           </p>
@@ -150,7 +163,10 @@ export function AiSummaryCard({
           )}
         </div>
       ) : null}
-    </div>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 

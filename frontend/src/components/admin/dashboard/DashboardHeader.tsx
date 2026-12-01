@@ -28,7 +28,7 @@ export function DashboardHeader({
           type="button"
           onClick={onGenerateAiSummary}
           disabled={disabled || aiLoading}
-          className="inline-flex items-center gap-2 bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/60 dark:hover:bg-sky-900/70 text-psu-navy dark:text-sky-200 border border-sky-200 dark:border-sky-800 px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold shadow-sm hover:shadow transition-all duration-200 cursor-pointer active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="inline-flex items-center justify-center gap-2 w-[160px] bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/60 dark:hover:bg-sky-900/70 text-psu-navy dark:text-sky-200 border border-sky-200 dark:border-sky-800 px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold shadow-sm hover:shadow transition-all duration-200 cursor-pointer active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
         >
           {aiLoading ? (
             <Loader2 className="w-4 h-4 animate-spin text-psu-blue dark:text-sky-300" />

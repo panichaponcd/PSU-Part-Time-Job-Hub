@@ -20,7 +20,8 @@ function AdminDashboard() {
   const [termFilter, setTermFilter] = useState('all');
   const [jobTypeFilter, setJobTypeFilter] = useState('all');
 
-  const [aiSummary, setAiSummary] = useState<AiSummaryData | null>(null);
+  const [aiCache, setAiCache] = useState<Record<string, AiSummaryData>>({});
+  const [aiPanelOpen, setAiPanelOpen] = useState(false);
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
 
@@ -28,9 +29,9 @@ function AdminDashboard() {
     fetchData();
   }, []);
 
-  // Clear stale AI summary whenever filter criteria change
+  // Collapse panel when filter criteria change (cached entries remain available if switched back)
   useEffect(() => {
-    setAiSummary(null);
+    setAiPanelOpen(false);
     setAiError(null);
   }, [yearFilter, termFilter, jobTypeFilter]);
 
@@ -127,6 +128,18 @@ function AdminDashboard() {
     ];
   }, [filteredJobs]);
 
+  const uniqueYears = useMemo(() => {
+    const years = Array.from(
+      new Set(
+        jobs
+          .map((j) => j.academic_year)
+          .filter((y) => y !== null && y !== undefined && String(y).trim() !== '')
+          .map((y) => String(y))
+      )
+    );
+    return years.sort((a, b) => Number(b) - Number(a));
+  }, [jobs]);
+
   const isFiltered = yearFilter !== 'all' || termFilter !== 'all' || jobTypeFilter !== 'all';
 
   const resetFilters = () => {
@@ -159,29 +172,55 @@ function AdminDashboard() {
     return parts.length > 0 ? parts.join(' • ') : 'All Years & Types';
   }, [yearFilter, termFilter, jobTypeFilter]);
 
+  const summaryPayload = useMemo(
+    () => ({
+      year_filter: yearFilter,
+      term_filter: termFilter,
+      job_type_filter: jobTypeFilter,
+      active_jobs_count: filteredJobs.length,
+      total_applicants: filteredApps.length,
+      approved_placements: approvedCount,
+      total_budget: totalPay,
+      faculty_breakdown: facultyData,
+      job_distribution: pieData,
+    }),
+    [
+      yearFilter,
+      termFilter,
+      jobTypeFilter,
+      filteredJobs.length,
+      filteredApps.length,
+      approvedCount,
+      totalPay,
+      facultyData,
+      pieData,
+    ]
+  );
+
+  const summarySignature = useMemo(() => JSON.stringify(summaryPayload), [summaryPayload]);
+  const currentAiSummary = aiCache[summarySignature] || null;
+
   const handleGenerateAiSummary = async () => {
+    // Instant open from client cache if data & filters haven't changed (zero flash / zero API call)
+    if (aiCache[summarySignature]) {
+      setAiError(null);
+      setAiPanelOpen(true);
+      return;
+    }
+
+    setAiPanelOpen(true);
     setAiLoading(true);
     setAiError(null);
     try {
       const res = await apiRequest('/ai/dashboard-summary/', {
         method: 'POST',
-        body: JSON.stringify({
-          year_filter: yearFilter,
-          term_filter: termFilter,
-          job_type_filter: jobTypeFilter,
-          active_jobs_count: filteredJobs.length,
-          total_applicants: filteredApps.length,
-          approved_placements: approvedCount,
-          total_budget: totalPay,
-          faculty_breakdown: facultyData,
-          job_distribution: pieData,
-        }),
+        body: JSON.stringify(summaryPayload),
       });
       if (!res.ok) {
         throw new Error('Could not generate executive summary right now.');
       }
       const data: AiSummaryData = await res.json();
-      setAiSummary(data);
+      setAiCache((prev) => ({ ...prev, [summarySignature]: data }));
     } catch (err: any) {
       setAiError(err?.message || 'Failed to generate AI summary. Please try again.');
     } finally {
@@ -207,20 +246,19 @@ function AdminDashboard() {
         setTermFilter={setTermFilter}
         jobTypeFilter={jobTypeFilter}
         setJobTypeFilter={setJobTypeFilter}
+        uniqueYears={uniqueYears}
         onReset={resetFilters}
         isFiltered={isFiltered}
       />
 
       {/* 2.5 On-Demand AI Executive Summary Panel */}
       <AiSummaryCard
-        summary={aiSummary}
+        isOpen={aiPanelOpen}
+        summary={currentAiSummary}
         loading={aiLoading}
         error={aiError}
         scopeLabel={scopeLabel}
-        onClose={() => {
-          setAiSummary(null);
-          setAiError(null);
-        }}
+        onClose={() => setAiPanelOpen(false)}
       />
 
       {/* 3. Stat Cards Row */}
