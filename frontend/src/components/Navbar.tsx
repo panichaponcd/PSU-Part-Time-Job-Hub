@@ -92,22 +92,22 @@ function Navbar() {
   return (
     <>
       <header className="fixed top-0 inset-x-0 z-50 w-full bg-white/95 dark:bg-[#0b132b]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
-        <div className="max-w-7xl mx-auto h-[72px] px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="w-full h-[72px] px-6 flex items-center justify-between">
         
         {/* Left: Brand Logo & Title */}
         <Link
           to="/"
-          className="flex items-center gap-2.5 sm:gap-3.5 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-psu-blue rounded-lg pr-2 min-w-0"
+          className="flex items-center gap-3.5 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-psu-blue rounded-lg pr-2 min-w-0"
         >
-          <PsuLogo className="h-8 sm:h-9 w-auto shrink-0" />
-          <span className="text-base sm:text-xl font-bold tracking-tight text-slate-800 dark:text-slate-100 whitespace-nowrap truncate group-hover:text-psu-navy dark:group-hover:text-psu-light transition-colors">
+          <PsuLogo className="h-9 w-auto shrink-0" />
+          <span className="text-xl font-bold tracking-tight text-slate-800 dark:text-slate-100 whitespace-nowrap truncate group-hover:text-psu-navy dark:group-hover:text-psu-light transition-colors">
             Part-time Job Hub
           </span>
         </Link>
 
         {/* Desktop Navigation Links & Actions */}
-        <div className="hidden md:flex items-center gap-6 lg:gap-8">
-          <nav className="flex items-center space-x-7 text-sm font-medium">
+        <div className="hidden md:flex items-center gap-6">
+          <nav className="flex items-center space-x-6 text-sm font-medium">
             <Link to="/" className={getLinkClasses('/')}>
               Home
             </Link>
