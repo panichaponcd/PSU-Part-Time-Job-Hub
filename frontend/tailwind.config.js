@@ -13,6 +13,11 @@ module.exports = {
         heading: ['Sarabun', 'sans-serif'],
         sans: ['Sarabun', 'system-ui', '-apple-system', 'sans-serif'],
       },
+      fontSize: {
+        xs: ['0.84375rem', { lineHeight: '1.25rem' }], // 13.5px (was 12px)
+        sm: ['0.9375rem', { lineHeight: '1.45rem' }],  // 15px (was 14px)
+        base: ['1.03125rem', { lineHeight: '1.6rem' }], // 16.5px (was 16px)
+      },
       colors: {
         // Elevated de-saturated cool slate palette for dark mode panel depth and contrast
         slate: {
