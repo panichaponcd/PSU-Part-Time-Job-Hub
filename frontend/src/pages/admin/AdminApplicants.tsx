@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, AlertTriangle, Users, RotateCcw } from 'lucide-react';
 import apiRequest from '../../utils/api';
+import { TableListSkeleton } from '../../components/ui';
 import {
   ApplicantsHeader,
   ApplicantsFilters,
@@ -233,9 +234,7 @@ export function AdminApplicants() {
 
       {/* 3. Applicants Display State */}
       {loading ? (
-        <div className="bg-white/90 dark:bg-slate-900/90 rounded-3xl p-16 text-center text-slate-500 font-bold animate-pulse shadow-xl border border-white/60 dark:border-slate-800">
-          Fetching applicant records...
-        </div>
+        <TableListSkeleton rows={5} columns={5} />
       ) : error ? (
         <div className="bg-white/90 dark:bg-slate-900/90 rounded-3xl p-12 text-center border border-rose-200 dark:border-rose-900/40 shadow-xl space-y-3">
           <AlertTriangle className="w-8 h-8 text-rose-500 mx-auto" />

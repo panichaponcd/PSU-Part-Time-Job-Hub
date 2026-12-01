@@ -7,7 +7,7 @@ import placeholder from '../assets/placeholder-image.jpg';
 import {
   AppBackground,
   GlassCard,
-  LoadingState,
+  JobDetailSkeleton,
   EmptyState,
   Modal,
 } from '../components/ui';
@@ -174,7 +174,7 @@ export function JobDetail() {
   const remainingSeats = Math.max(0, required - applicants);
 
   if (loading) {
-    return <LoadingState message="Loading job details..." />;
+    return <JobDetailSkeleton />;
   }
 
   if (!job) {

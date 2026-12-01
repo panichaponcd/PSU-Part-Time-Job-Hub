@@ -6,7 +6,7 @@ import PageTransition from '../components/PageTransition';
 import {
   AppBackground,
   GlassCard,
-  LoadingState,
+  ProfileSkeleton,
   AlertBanner,
   Toast,
   ToastVariant,
@@ -199,7 +199,7 @@ export function Profile() {
   };
 
   if (loading) {
-    return <LoadingState message="Loading student profile..." />;
+    return <ProfileSkeleton />;
   }
 
   const avatarInitial =

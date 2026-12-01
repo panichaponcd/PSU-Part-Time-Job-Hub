@@ -6,6 +6,7 @@ export * from './Select';
 export * from './AppBackground';
 export * from './GlassCard';
 export * from './LoadingState';
+export * from './Skeleton';
 export * from './EmptyState';
 export * from './InfoPageContainer';
 export { default as ThemeToggle } from './ThemeToggle';

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Copy, Check, X, ShieldCheck } from 'lucide-react';
+import { TextLinesSkeleton } from '../../ui';
 
 export interface AiSummaryData {
   overview: string;
@@ -130,15 +131,7 @@ export function AiSummaryCard({
 
       {/* Body Content */}
       {loading && !summary ? (
-        <div className="space-y-3 animate-pulse py-1">
-          <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-11/12" />
-          <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-4/5" />
-          <div className="pt-2 space-y-2">
-            <div className="h-3.5 bg-slate-100 dark:bg-slate-800/70 rounded w-3/4" />
-            <div className="h-3.5 bg-slate-100 dark:bg-slate-800/70 rounded w-2/3" />
-            <div className="h-3.5 bg-slate-100 dark:bg-slate-800/70 rounded w-4/5" />
-          </div>
-        </div>
+        <TextLinesSkeleton />
       ) : error ? (
         <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-900/60 text-xs text-rose-700 dark:text-rose-300 font-medium">
           {error}
