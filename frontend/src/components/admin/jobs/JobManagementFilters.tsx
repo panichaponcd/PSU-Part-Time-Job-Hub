@@ -62,7 +62,7 @@ export function JobManagementFilters({
   ];
 
   return (
-    <div className="relative z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-2xl p-3.5 sm:p-4 shadow-lg border border-white/60 dark:border-slate-800 flex flex-col xl:flex-row items-stretch xl:items-center gap-2.5 sm:gap-3">
+    <div className="relative z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl p-3.5 sm:p-4 shadow-lg border border-white/60 dark:border-slate-800 flex flex-col xl:flex-row items-stretch xl:items-center gap-2.5 sm:gap-3">
       {/* Search Bar - Extended by half the gap */}
       <div className="relative w-full xl:w-72 2xl:w-80 xl:shrink-0">
         <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />

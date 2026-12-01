@@ -62,7 +62,7 @@ export function AiSummaryCard({
           transition={{ duration: 0.25, ease: 'easeOut' }}
           className="overflow-hidden"
         >
-          <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl p-5 sm:p-6 shadow-xl border border-sky-200/80 dark:border-sky-800/60 space-y-4">
+          <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl p-5 sm:p-6 shadow-xl border border-sky-200/80 dark:border-sky-800/60 space-y-4">
       {/* Header Row */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-2.5">
