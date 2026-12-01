@@ -117,7 +117,7 @@ function Jobs() {
 
             {/* Content Area: Loading / Grid / Empty State */}
             {loading ? (
-              <JobCardGridSkeleton count={6} />
+              <JobCardGridSkeleton count={12} />
             ) : filteredJobs.length > 0 ? (
               /* Job Directory Grid */
               <div className="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-5 sm:gap-6">

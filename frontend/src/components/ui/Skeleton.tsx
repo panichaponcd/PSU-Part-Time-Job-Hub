@@ -31,7 +31,7 @@ export function TextLinesSkeleton() {
 }
 
 /** Responsive auto-fill job card grid skeleton (used in Jobs.tsx). */
-export function JobCardGridSkeleton({ count = 6 }: { count?: number }) {
+export function JobCardGridSkeleton({ count = 12 }: { count?: number }) {
   return (
     <div
       className="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-5 sm:gap-6"
