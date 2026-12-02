@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models.application import Application, Evaluation
 from app.models.user import User
-from app.schemas.evaluation import EvaluationCreate, EvaluationResponse
+from app.schemas.evaluation import EvaluationCreate, EvaluationUpdate, EvaluationResponse
 from app.dependencies import get_current_user, require_admin
 
 router = APIRouter(prefix="/api/evaluations", tags=["Evaluations"])
@@ -84,3 +84,37 @@ def create_evaluation(
     db.refresh(new_eval)
 
     return _format_eval_response(new_eval)
+
+
+@router.patch("/{evaluation_id}/", response_model=EvaluationResponse)
+@router.patch("/{evaluation_id}", response_model=EvaluationResponse, include_in_schema=False)
+def update_evaluation(
+    evaluation_id: int,
+    data: EvaluationUpdate,
+    db: Session = Depends(get_db),
+    _: User = Depends(require_admin)
+):
+    ev = db.query(Evaluation).filter(Evaluation.id == evaluation_id).first()
+    if not ev:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Evaluation not found"
+        )
+
+    if data.punctuality_rating is not None:
+        ev.punctuality_rating = data.punctuality_rating
+    if data.responsibility_rating is not None:
+        ev.responsibility_rating = data.responsibility_rating
+    if data.grooming_rating is not None:
+        ev.grooming_rating = data.grooming_rating
+    if data.quality_rating is not None:
+        ev.quality_rating = data.quality_rating
+    if data.comment is not None:
+        ev.comment = data.comment
+    if data.result_status is not None:
+        ev.result_status = data.result_status
+
+    db.commit()
+    db.refresh(ev)
+
+    return _format_eval_response(ev)

@@ -130,6 +130,31 @@ def apply_job(
     return _format_application_response(new_app)
 
 
+@router.get("/{application_id}/", response_model=ApplicationResponse)
+@router.get("/{application_id}", response_model=ApplicationResponse, include_in_schema=False)
+def get_application(
+    application_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    app = db.query(Application).filter(Application.id == application_id).first()
+    if not app:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Application not found"
+        )
+
+    is_staff = current_user.is_staff or current_user.is_superuser
+    if not is_staff:
+        if not current_user.student_profile or app.student_id != current_user.student_profile.id:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="You do not have permission to view this application."
+            )
+
+    return _format_application_response(app, include_welfare=is_staff)
+
+
 @router.delete("/{application_id}/", status_code=status.HTTP_204_NO_CONTENT)
 @router.delete("/{application_id}", status_code=status.HTTP_204_NO_CONTENT, include_in_schema=False)
 def cancel_application(
