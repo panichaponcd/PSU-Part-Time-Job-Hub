@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Users, Trash2 } from 'lucide-react';
+import { ArrowLeft, Users, Trash2, Send } from 'lucide-react';
 
 export interface JobFormBreadcrumbProps {
   isEditing: boolean;
@@ -7,6 +7,8 @@ export interface JobFormBreadcrumbProps {
   jobId?: string | number;
   applicantsCount?: number;
   requiredAmount?: number;
+  canAnnounceLine?: boolean;
+  onAnnounceLine?: () => void;
   onDelete?: () => void;
 }
 
@@ -16,6 +18,8 @@ export function JobFormBreadcrumb({
   jobId,
   applicantsCount = 0,
   requiredAmount = 0,
+  canAnnounceLine = false,
+  onAnnounceLine,
   onDelete,
 }: JobFormBreadcrumbProps) {
   const navigate = useNavigate();
@@ -40,7 +44,19 @@ export function JobFormBreadcrumb({
 
       {/* Quick Action Shortcuts (Only in Edit Mode) */}
       {isEditing && (
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
+          {canAnnounceLine && onAnnounceLine && (
+            <button
+              type="button"
+              onClick={onAnnounceLine}
+              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 text-xs sm:text-sm font-semibold transition-all shadow-2xs cursor-pointer active:scale-95"
+              title="Announce job on LINE Group"
+            >
+              <Send className="w-4 h-4" />
+              <span>Announce on LINE</span>
+            </button>
+          )}
+
           {jobId && (
             <button
               type="button"

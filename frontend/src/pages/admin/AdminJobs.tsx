@@ -9,6 +9,7 @@ import {
   JobCardList,
   JobsPagination,
   JobDeleteModal,
+  LineAnnounceModal,
 } from '../../components/admin/jobs';
 
 function AdminJobs() {
@@ -32,6 +33,7 @@ function AdminJobs() {
   const [isDeleting, setIsDeleting] = useState(false);
 
   // LINE Announcement State
+  const [announceConfirmId, setAnnounceConfirmId] = useState<number | null>(null);
   const [announcingId, setAnnouncingId] = useState<number | null>(null);
   const [toast, setToast] = useState<{ message: string | null; variant: ToastVariant }>({
     message: null,
@@ -79,7 +81,9 @@ function AdminJobs() {
     }
   };
 
-  const handleAnnounceLine = async (jobId: number) => {
+  const handleConfirmAnnounceLine = async () => {
+    if (!announceConfirmId) return;
+    const jobId = announceConfirmId;
     setAnnouncingId(jobId);
     try {
       const response = await apiRequest(`/line/announce/${jobId}/`, { method: 'POST' });
@@ -102,6 +106,7 @@ function AdminJobs() {
       });
     } finally {
       setAnnouncingId(null);
+      setAnnounceConfirmId(null);
     }
   };
 
@@ -158,6 +163,7 @@ function AdminJobs() {
   };
 
   const selectedJobToDelete = jobs.find((j) => j.id === deleteConfirmId);
+  const selectedJobToAnnounce = jobs.find((j) => j.id === announceConfirmId);
 
   return (
     <>
@@ -208,7 +214,7 @@ function AdminJobs() {
             onViewApplicants={(id) => navigate(`/admin/jobs/${id}/applicants`)}
             onEdit={(id) => navigate(`/admin/jobs/${id}/edit`)}
             onDelete={(id) => setDeleteConfirmId(id)}
-            onAnnounceLine={handleAnnounceLine}
+            onAnnounceLine={(id) => setAnnounceConfirmId(id)}
             announcingId={announcingId}
           />
 
@@ -218,7 +224,7 @@ function AdminJobs() {
             onViewApplicants={(id) => navigate(`/admin/jobs/${id}/applicants`)}
             onEdit={(id) => navigate(`/admin/jobs/${id}/edit`)}
             onDelete={(id) => setDeleteConfirmId(id)}
-            onAnnounceLine={handleAnnounceLine}
+            onAnnounceLine={(id) => setAnnounceConfirmId(id)}
             announcingId={announcingId}
           />
 
@@ -233,13 +239,22 @@ function AdminJobs() {
         </>
       )}
 
-      {/* 5. Soft Delete Confirmation Modal */}
+      {/* 5. Delete Confirmation Modal */}
       <JobDeleteModal
         jobId={deleteConfirmId}
         jobTitle={selectedJobToDelete?.title}
         onClose={() => setDeleteConfirmId(null)}
         onConfirm={handleDelete}
         isDeleting={isDeleting}
+      />
+
+      {/* 6. LINE Announcement Confirmation Modal */}
+      <LineAnnounceModal
+        jobId={announceConfirmId}
+        jobTitle={selectedJobToAnnounce?.title}
+        onClose={() => setAnnounceConfirmId(null)}
+        onConfirm={handleConfirmAnnounceLine}
+        isSending={announcingId !== null}
       />
       </div>
     </>
