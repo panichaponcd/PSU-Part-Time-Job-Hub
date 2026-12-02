@@ -22,7 +22,7 @@ export function JobFormActions({
         type="button"
         disabled={saving}
         onClick={onCancel}
-        className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-xs sm:text-sm transition-colors text-center cursor-pointer disabled:opacity-50"
+        className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600 font-semibold text-xs sm:text-sm transition-colors text-center cursor-pointer disabled:opacity-50"
       >
         Cancel
       </button>

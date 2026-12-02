@@ -1,7 +1,6 @@
 import { useState, useEffect, ChangeEvent, FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { CheckCircle2, AlertCircle, Send } from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
+import { AlertCircle, Send } from 'lucide-react';
 import apiRequest from '../../utils/api';
 import { FormCardSkeleton, Toast, ToastVariant } from '../../components/ui';
 import {
@@ -60,9 +59,7 @@ export function AdminJobForm() {
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const [deleting, setDeleting] = useState(false);
   const [announceToLine, setAnnounceToLine] = useState(true);
   const [showLineModal, setShowLineModal] = useState(false);
   const [announcingLine, setAnnouncingLine] = useState(false);
@@ -114,17 +111,13 @@ export function AdminJobForm() {
     }
 
     setForm((prev) => ({ ...prev, [name]: formattedValue }));
-    if (success) setSuccess(false);
     if (error) setError(null);
   };
-
   const handleSelectChange = (field: keyof JobFormData, val: string | number) => {
     setForm((prev) => ({ ...prev, [field]: val }));
-    if (success) setSuccess(false);
     if (error) setError(null);
   };
 
-  // Schedule management
   const addSchedule = () => {
     setForm((prev) => ({
       ...prev,
@@ -176,12 +169,10 @@ export function AdminJobForm() {
 
     setSaving(true);
     setError(null);
-    setSuccess(false);
 
     const finalStatus = overrideStatus || form.status;
     const payload = {
       ...form,
-      status: finalStatus,
       compensation_amount: Number(form.compensation_amount),
       required_amount: Number(form.required_amount),
       ...(!isEditing ? { announce_to_line: announceToLine && finalStatus === 'OPEN' } : {}),
@@ -219,13 +210,11 @@ export function AdminJobForm() {
 
       const savedJob = await response.json().catch(() => null);
       setForm((prev) => ({ ...prev, status: finalStatus }));
-      setSuccess(true);
       setToast({
         message: isEditing
           ? finalStatus === 'CLOSED'
             ? 'Saved as draft!'
             : 'Job listing updated!'
-          : 'Job listing created! You can continue editing or announce on LINE.',
         variant: 'success',
       });
 
@@ -340,26 +329,12 @@ export function AdminJobForm() {
         />
 
         {/* Feedback Alerts */}
-        {success && (
-          <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 p-4 rounded-2xl flex items-center gap-3 text-xs sm:text-sm font-bold shadow-2xs">
-            <CheckCircle2 className="w-5 h-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-            <span>Job listing saved successfully! Redirecting to Job Management...</span>
-          </div>
-        )}
-
         {error && (
           <div className="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 p-4 rounded-2xl flex items-center gap-3 text-xs sm:text-sm font-bold shadow-2xs">
             <AlertCircle className="w-5 h-5 shrink-0 text-rose-600 dark:text-rose-400" />
             <span>{error}</span>
           </div>
         )}
-
-        {/* Section 1: Basic Identifiers */}
-        <JobBasicInfoSection
-          title={form.title}
-          organizationName={form.organization_name}
-          locationType={form.location_type}
-          onChange={handleChange}
         />
 
         {/* Section 2: Compensation, Capacity & Academic Classification */}

@@ -32,7 +32,7 @@ export function JobBasicInfoSection({
           onChange={onChange}
           required
           placeholder="e.g. Student Assistant - EDC Thailand 2026"
-          className="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-white font-semibold text-sm sm:text-base border border-slate-200 dark:border-slate-700 focus:border-psu-blue focus:ring-2 focus:ring-psu-blue/20 outline-none transition-all placeholder:text-slate-400"
+          className="w-full h-11 px-4 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-semibold text-sm sm:text-base border border-slate-200 dark:border-slate-700 focus:border-psu-blue focus:ring-2 focus:ring-psu-blue/20 outline-none transition-all placeholder:text-slate-400"
         />
       </div>
 
@@ -56,7 +56,7 @@ export function JobBasicInfoSection({
               onChange={onChange}
               required
               placeholder="e.g. Division of Student Development"
-              className="w-full h-11 pl-10 pr-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-white font-medium text-xs sm:text-sm border border-slate-200 dark:border-slate-700 focus:border-psu-blue focus:ring-2 focus:ring-psu-blue/20 outline-none transition-all placeholder:text-slate-400"
+              className="w-full h-11 pl-10 pr-4 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium text-xs sm:text-sm border border-slate-200 dark:border-slate-700 focus:border-psu-blue focus:ring-2 focus:ring-psu-blue/20 outline-none transition-all placeholder:text-slate-400"
             />
           </div>
         </div>
@@ -79,7 +79,7 @@ export function JobBasicInfoSection({
               onChange={onChange}
               required
               placeholder="e.g. Room 6302, College of Computing"
-              className="w-full h-11 pl-10 pr-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-white font-medium text-xs sm:text-sm border border-slate-200 dark:border-slate-700 focus:border-psu-blue focus:ring-2 focus:ring-psu-blue/20 outline-none transition-all placeholder:text-slate-400"
+              className="w-full h-11 pl-10 pr-4 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium text-xs sm:text-sm border border-slate-200 dark:border-slate-700 focus:border-psu-blue focus:ring-2 focus:ring-psu-blue/20 outline-none transition-all placeholder:text-slate-400"
             />
           </div>
         </div>
