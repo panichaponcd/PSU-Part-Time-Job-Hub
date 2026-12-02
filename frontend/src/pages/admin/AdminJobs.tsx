@@ -47,15 +47,10 @@ function AdminJobs() {
       const response = await apiRequest('/jobs/');
       const data = await response.json();
 
-      const sortedData = data.sort((a: any, b: any) => {
-        if (b.academic_year !== a.academic_year) {
-          return (b.academic_year || 0) - (a.academic_year || 0);
-        }
-        if (b.academic_term !== a.academic_term) {
-          return (b.academic_term || 0) - (a.academic_term || 0);
-        }
-        return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
-      });
+      const sortedData = data.sort(
+        (a: any, b: any) =>
+          new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
+      );
 
       setJobs(sortedData);
       setLoading(false);
@@ -70,8 +65,7 @@ function AdminJobs() {
     setIsDeleting(true);
     try {
       const response = await apiRequest(`/jobs/${deleteConfirmId}/`, {
-        method: 'PATCH',
-        body: JSON.stringify({ is_active: false }),
+        method: 'DELETE',
       });
 
       if (response.ok) {

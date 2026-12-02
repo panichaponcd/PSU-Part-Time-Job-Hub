@@ -226,28 +226,26 @@ export function AdminJobForm() {
     setDeleting(true);
     try {
       let response = await apiRequest(`/jobs/${id}/`, {
-        method: 'PATCH',
-        body: JSON.stringify({ is_active: false, status: 'CLOSED' }),
+        method: 'DELETE',
       });
 
       if (response.status === 401) {
         const newToken = await refreshAccessToken();
         if (newToken) {
           response = await apiRequest(`/jobs/${id}/`, {
-            method: 'PATCH',
-            body: JSON.stringify({ is_active: false, status: 'CLOSED' }),
+            method: 'DELETE',
           });
         }
       }
 
       if (!response.ok) {
-        throw new Error('Failed to deactivate job');
+        throw new Error('Failed to delete job');
       }
 
       setShowDeleteModal(false);
       navigate('/admin/jobs');
     } catch (err: any) {
-      setError(err.message || 'Failed to deactivate job.');
+      setError(err.message || 'Failed to delete job.');
       setShowDeleteModal(false);
     } finally {
       setDeleting(false);
