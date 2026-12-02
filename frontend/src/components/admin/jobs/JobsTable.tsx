@@ -36,7 +36,11 @@ export function JobsTable({
   }, []);
 
   return (
-    <div className="hidden lg:block bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl shadow-xl border border-white/60 dark:border-slate-800">
+    <div
+      className={`hidden lg:block relative ${
+        openMenuId !== null ? 'z-40' : 'z-10'
+      } bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-3xl shadow-xl border border-white/60 dark:border-slate-800`}
+    >
       <table className="w-full table-fixed text-left text-sm">
         <thead>
           <tr className="bg-slate-50/80 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs font-bold tracking-wider uppercase select-none">
@@ -55,6 +59,7 @@ export function JobsTable({
             const applicantsCount = job.applicants_count || 0;
             const requiredCount = job.required_amount || 0;
             const openUpward = jobs.length > 2 && idx >= jobs.length - 2;
+            const isLastRow = idx === jobs.length - 1;
             const isMenuOpen = openMenuId === job.id;
 
             return (
@@ -64,7 +69,7 @@ export function JobsTable({
                 className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors group cursor-pointer"
               >
                 {/* Title - Left aligned, wraps naturally */}
-                <td className="py-4 px-6 align-middle">
+                <td className={`py-4 px-6 align-middle ${isLastRow ? 'rounded-bl-3xl' : ''}`}>
                   <span
                     className="font-bold text-slate-900 dark:text-white group-hover:text-psu-blue dark:group-hover:text-sky-300 transition-colors block break-words"
                     title={job.title}
@@ -117,7 +122,9 @@ export function JobsTable({
 
                 {/* Actions - Send LINE (for OPEN) + Kebab Overflow Menu */}
                 <td
-                  className="py-4 pr-6 pl-3 text-right align-middle whitespace-nowrap"
+                  className={`py-4 pr-6 pl-3 text-right align-middle whitespace-nowrap ${
+                    isLastRow ? 'rounded-br-3xl' : ''
+                  }`}
                   onClick={(e) => e.stopPropagation()}
                 >
                   <div className="inline-flex items-center justify-end gap-1.5 relative">
@@ -159,7 +166,7 @@ export function JobsTable({
 
                       {isMenuOpen && (
                         <div
-                          className={`absolute right-0 w-48 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 py-1.5 z-50 text-left ${
+                          className={`absolute right-0 w-48 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 p-1.5 z-50 text-left space-y-0.5 ${
                             openUpward ? 'bottom-full mb-1.5' : 'top-full mt-1.5'
                           }`}
                         >
@@ -169,7 +176,7 @@ export function JobsTable({
                               setOpenMenuId(null);
                               onViewApplicants(job.id);
                             }}
-                            className="w-full px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5 transition-colors cursor-pointer"
+                            className="w-full px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5 transition-colors cursor-pointer"
                           >
                             <Users className="w-3.5 h-3.5 text-psu-blue dark:text-sky-400 shrink-0" />
                             <span>View Applicants</span>
@@ -181,7 +188,7 @@ export function JobsTable({
                               setOpenMenuId(null);
                               onEdit(job.id);
                             }}
-                            className="w-full px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5 transition-colors cursor-pointer"
+                            className="w-full px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5 transition-colors cursor-pointer"
                           >
                             <Pencil className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0" />
                             <span>Edit Job</span>
@@ -192,7 +199,7 @@ export function JobsTable({
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={() => setOpenMenuId(null)}
-                            className="w-full px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5 transition-colors cursor-pointer"
+                            className="w-full px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5 transition-colors cursor-pointer"
                           >
                             <ExternalLink className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0" />
                             <span>View Public Page</span>
@@ -206,7 +213,7 @@ export function JobsTable({
                               setOpenMenuId(null);
                               onDelete(job.id);
                             }}
-                            className="w-full px-3.5 py-2 text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 flex items-center gap-2.5 transition-colors cursor-pointer"
+                            className="w-full px-3 py-2 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 flex items-center gap-2.5 transition-colors cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5 shrink-0" />
                             <span>Deactivate Job</span>
