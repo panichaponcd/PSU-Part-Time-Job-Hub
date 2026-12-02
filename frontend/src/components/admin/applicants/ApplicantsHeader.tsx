@@ -12,15 +12,36 @@ export function ApplicantsHeader({ job, totalApplicants, onExportCsv }: Applican
 
   return (
     <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-white/60 dark:border-slate-800 p-5 rounded-3xl shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      {/* Left: Navigation and Titles */}
-      <div className="flex flex-col gap-1.5">
-        <button
-          onClick={() => navigate('/admin/jobs')}
-          className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-psu-blue dark:text-slate-400 dark:hover:text-psu-cyan transition-colors w-fit group cursor-pointer"
+      {/* Left: Breadcrumb Navigation and Titles */}
+      <div className="flex flex-col gap-1.5 min-w-0">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 flex-wrap"
         >
-          <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-          <span>Back to Job Management</span>
-        </button>
+          <button
+            type="button"
+            onClick={() => navigate('/admin/jobs')}
+            className="inline-flex items-center gap-1.5 font-bold text-psu-blue hover:text-psu-navy dark:text-sky-400 dark:hover:text-white transition-colors group cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
+            <span>Job Management</span>
+          </button>
+          {job?.id && (
+            <>
+              <span className="text-slate-300 dark:text-slate-600">/</span>
+              <button
+                type="button"
+                onClick={() => navigate(`/admin/jobs/${job.id}/edit`)}
+                className="font-semibold text-slate-600 hover:text-psu-blue dark:text-slate-300 dark:hover:text-sky-300 truncate max-w-[180px] sm:max-w-[280px] transition-colors cursor-pointer"
+                title={`Edit ${job.title}`}
+              >
+                {job.title}
+              </button>
+            </>
+          )}
+          <span className="text-slate-300 dark:text-slate-600">/</span>
+          <span className="font-bold text-slate-800 dark:text-white">Applicants</span>
+        </nav>
 
         <div className="flex items-center gap-3 mt-1 flex-wrap">
           <h1 className="text-2xl sm:text-3xl font-black text-slate-800 dark:text-white tracking-tight">

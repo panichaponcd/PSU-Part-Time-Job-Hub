@@ -18,23 +18,40 @@ export function EvaluateBreadcrumb({ job, application }: EvaluateBreadcrumbProps
   };
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-white/60 dark:border-slate-800 shadow-xl rounded-2xl px-5 py-3.5">
-      {/* Left: Breadcrumb Nav */}
+    <div className="flex flex-wrap items-center justify-between gap-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-white/60 dark:border-slate-800 shadow-xl rounded-3xl px-5 py-3.5">
+      {/* Left: Full Clickable Breadcrumb Nav */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 flex-wrap">
         <button
           type="button"
-          onClick={handleBack}
-          className="inline-flex items-center gap-1.5 text-psu-blue hover:text-psu-navy dark:text-psu-cyan dark:hover:text-white transition-colors group cursor-pointer font-bold"
+          onClick={() => navigate('/admin/jobs')}
+          className="inline-flex items-center gap-1.5 text-psu-blue hover:text-psu-navy dark:text-sky-400 dark:hover:text-white transition-colors group cursor-pointer font-bold"
         >
-          <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
+          <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
           <span>Job Management</span>
         </button>
         <span className="text-slate-300 dark:text-slate-600">/</span>
-        <span className="text-slate-600 dark:text-slate-300 truncate max-w-[110px] sm:max-w-[180px]">
-          {job?.title || 'Job'}
-        </span>
+        {job?.id ? (
+          <button
+            type="button"
+            onClick={() => navigate(`/admin/jobs/${job.id}/edit`)}
+            className="text-slate-600 hover:text-psu-blue dark:text-slate-300 dark:hover:text-sky-300 truncate max-w-[120px] sm:max-w-[200px] font-semibold transition-colors cursor-pointer"
+            title={`Edit ${job.title}`}
+          >
+            {job.title}
+          </button>
+        ) : (
+          <span className="text-slate-600 dark:text-slate-300 truncate max-w-[110px] sm:max-w-[180px]">
+            {job?.title || 'Job'}
+          </span>
+        )}
         <span className="text-slate-300 dark:text-slate-600">/</span>
-        <span className="text-slate-600 dark:text-slate-300">Applicants</span>
+        <button
+          type="button"
+          onClick={handleBack}
+          className="text-slate-600 hover:text-psu-blue dark:text-slate-300 dark:hover:text-sky-300 font-semibold transition-colors cursor-pointer"
+        >
+          Applicants
+        </button>
         <span className="text-slate-300 dark:text-slate-600">/</span>
         <span className="font-bold text-slate-800 dark:text-white truncate max-w-[120px] sm:max-w-[200px]">
           {application?.student_name || 'Applicant'}

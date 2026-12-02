@@ -25,7 +25,7 @@ export function JobFormBreadcrumb({
   const navigate = useNavigate();
 
   return (
-    <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-white/60 dark:border-slate-800 rounded-2xl shadow-sm px-5 sm:px-6 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+    <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-white/60 dark:border-slate-800 rounded-3xl shadow-sm px-5 sm:px-6 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3">
       {/* Breadcrumb Path */}
       <div className="flex items-center gap-2 text-slate-800 dark:text-slate-200 font-medium text-xs sm:text-sm flex-wrap min-w-0">
         <button
