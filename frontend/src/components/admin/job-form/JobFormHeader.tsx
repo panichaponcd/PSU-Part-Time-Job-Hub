@@ -1,3 +1,5 @@
+import { ExternalLink } from 'lucide-react';
+
 export interface JobFormHeaderProps {
   isEditing: boolean;
   status: string;
@@ -60,6 +62,19 @@ export function JobFormHeader({
             : 'Fill in the details below to create a new part-time position for PSU students'}
         </p>
       </div>
+
+      {isEditing && jobId && (
+        <a
+          href={`/jobs/${jobId}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-xs sm:text-sm font-semibold shadow-2xs transition-colors shrink-0 self-start sm:self-center"
+          title="Open student-facing job page in a new tab"
+        >
+          <ExternalLink className="w-4 h-4 text-psu-blue dark:text-sky-400" />
+          <span>View Public Page</span>
+        </a>
+      )}
     </div>
   );
 }
