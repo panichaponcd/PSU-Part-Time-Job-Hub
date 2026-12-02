@@ -11,6 +11,14 @@ class EvaluationCreate(BaseModel):
     comment: Optional[str] = ""
     result_status: str  # PASS | FAIL
 
+class EvaluationUpdate(BaseModel):
+    punctuality_rating: Optional[int] = None
+    responsibility_rating: Optional[int] = None
+    grooming_rating: Optional[int] = None
+    quality_rating: Optional[int] = None
+    comment: Optional[str] = None
+    result_status: Optional[str] = None
+
 class EvaluationResponse(BaseModel):
     id: int
     application: int

@@ -84,7 +84,7 @@ export function JobClassificationSection({
               onChange={onChange}
               required
               placeholder="e.g. 500"
-              className="w-full h-11 pl-8 pr-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-white font-bold text-xs sm:text-sm border border-slate-200 dark:border-slate-700 focus:border-psu-blue focus:ring-2 focus:ring-psu-blue/20 outline-none transition-all placeholder:text-slate-400"
+              className="w-full h-11 pl-8 pr-4 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-bold text-xs sm:text-sm border border-slate-200 dark:border-slate-700 focus:border-psu-blue focus:ring-2 focus:ring-psu-blue/20 outline-none transition-all placeholder:text-slate-400"
             />
           </div>
         </div>
@@ -108,7 +108,7 @@ export function JobClassificationSection({
               onChange={onChange}
               required
               placeholder="e.g. 10"
-              className="w-full h-11 pl-10 pr-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-white font-semibold text-xs sm:text-sm border border-slate-200 dark:border-slate-700 focus:border-psu-blue focus:ring-2 focus:ring-psu-blue/20 outline-none transition-all placeholder:text-slate-400"
+              className="w-full h-11 pl-10 pr-4 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-semibold text-xs sm:text-sm border border-slate-200 dark:border-slate-700 focus:border-psu-blue focus:ring-2 focus:ring-psu-blue/20 outline-none transition-all placeholder:text-slate-400"
             />
           </div>
         </div>
@@ -158,7 +158,7 @@ export function JobClassificationSection({
             onChange={onChange}
             required
             placeholder="e.g. 2026 or 2569"
-            className="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 focus:bg-white dark:focus:bg-slate-800 text-slate-900 dark:text-white font-medium text-xs sm:text-sm border border-slate-200 dark:border-slate-700 focus:border-psu-blue focus:ring-2 focus:ring-psu-blue/20 outline-none transition-all placeholder:text-slate-400"
+            className="w-full h-11 px-4 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium text-xs sm:text-sm border border-slate-200 dark:border-slate-700 focus:border-psu-blue focus:ring-2 focus:ring-psu-blue/20 outline-none transition-all placeholder:text-slate-400"
           />
         </div>
       </div>

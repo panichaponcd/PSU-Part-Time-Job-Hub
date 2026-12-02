@@ -17,7 +17,7 @@ export function ApplicantsPagination({
 
   if (totalItems <= pageSize) {
     return (
-      <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-white/60 dark:border-slate-800 rounded-2xl px-5 py-3.5 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-medium shadow-md">
+      <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl transform-gpu border border-white/60 dark:border-slate-800 rounded-3xl px-5 py-3.5 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-medium shadow-md">
         <span>
           Showing <span className="font-bold text-slate-800 dark:text-slate-100">1-{totalItems}</span> of{' '}
           <span className="font-bold text-slate-800 dark:text-slate-100">{totalItems}</span> applicants
@@ -37,7 +37,7 @@ export function ApplicantsPagination({
   }
 
   return (
-    <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-white/60 dark:border-slate-800 rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
+    <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl transform-gpu border border-white/60 dark:border-slate-800 rounded-3xl px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
       <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
         Showing <span className="font-bold text-slate-800 dark:text-slate-100">{startIdx}-{endIdx}</span> of{' '}
         <span className="font-bold text-slate-800 dark:text-slate-100">{totalItems}</span> applicants

@@ -1,9 +1,9 @@
 import { useState, useEffect, ChangeEvent, FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { CheckCircle2, AlertCircle, Send } from 'lucide-react';
+import { AlertCircle, Send } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import apiRequest from '../../utils/api';
-import { FormCardSkeleton } from '../../components/ui';
+import { FormCardSkeleton, Toast, ToastVariant } from '../../components/ui';
 import {
   JobFormBreadcrumb,
   JobFormHeader,
@@ -15,7 +15,7 @@ import {
   JobFormActions,
   ScheduleItem,
 } from '../../components/admin/job-form';
-import { JobDeleteModal } from '../../components/admin/jobs/JobDeleteModal';
+import { JobDeleteModal, LineAnnounceModal } from '../../components/admin/jobs';
 
 interface JobFormData {
   title: string;
@@ -60,10 +60,15 @@ export function AdminJobForm() {
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [announceToLine, setAnnounceToLine] = useState(true);
+  const [showLineModal, setShowLineModal] = useState(false);
+  const [announcingLine, setAnnouncingLine] = useState(false);
+  const [toast, setToast] = useState<{ message: string | null; variant: ToastVariant }>({
+    message: null,
+    variant: 'success',
+  });
 
   // Fetch job details in Edit mode
   useEffect(() => {
@@ -108,17 +113,13 @@ export function AdminJobForm() {
     }
 
     setForm((prev) => ({ ...prev, [name]: formattedValue }));
-    if (success) setSuccess(false);
     if (error) setError(null);
   };
-
   const handleSelectChange = (field: keyof JobFormData, val: string | number) => {
     setForm((prev) => ({ ...prev, [field]: val }));
-    if (success) setSuccess(false);
     if (error) setError(null);
   };
 
-  // Schedule management
   const addSchedule = () => {
     setForm((prev) => ({
       ...prev,
@@ -170,7 +171,6 @@ export function AdminJobForm() {
 
     setSaving(true);
     setError(null);
-    setSuccess(false);
 
     const finalStatus = overrideStatus || form.status;
     const payload = {
@@ -211,12 +211,52 @@ export function AdminJobForm() {
         );
       }
 
-      setSuccess(true);
-      setTimeout(() => navigate('/admin/jobs'), 1200);
+      const savedJob = await response.json().catch(() => null);
+      setForm((prev) => ({ ...prev, status: finalStatus }));
+      setToast({
+        message: isEditing
+          ? finalStatus === 'CLOSED'
+            ? 'Saved as draft!'
+            : 'Job listing updated!'
+          : 'Job listing created! You can continue editing or announce on LINE.',
+        variant: 'success',
+      });
+
+      if (!isEditing && savedJob?.id) {
+        navigate(`/admin/jobs/${savedJob.id}/edit`, { replace: true });
+      }
     } catch (err: any) {
       setError(err.message || 'An error occurred while saving the job listing.');
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleConfirmAnnounceLine = async () => {
+    if (!id) return;
+    setAnnouncingLine(true);
+    try {
+      const response = await apiRequest(`/line/announce/${id}/`, { method: 'POST' });
+      const data = await response.json().catch(() => ({}));
+      if (response.ok) {
+        setToast({
+          message: data.detail || 'Job announcement sent to LINE!',
+          variant: 'success',
+        });
+      } else {
+        setToast({
+          message: data.detail || 'Could not send LINE announcement.',
+          variant: 'error',
+        });
+      }
+    } catch {
+      setToast({
+        message: 'Network error while sending LINE announcement.',
+        variant: 'error',
+      });
+    } finally {
+      setAnnouncingLine(false);
+      setShowLineModal(false);
     }
   };
 
@@ -226,28 +266,26 @@ export function AdminJobForm() {
     setDeleting(true);
     try {
       let response = await apiRequest(`/jobs/${id}/`, {
-        method: 'PATCH',
-        body: JSON.stringify({ is_active: false, status: 'CLOSED' }),
+        method: 'DELETE',
       });
 
       if (response.status === 401) {
         const newToken = await refreshAccessToken();
         if (newToken) {
           response = await apiRequest(`/jobs/${id}/`, {
-            method: 'PATCH',
-            body: JSON.stringify({ is_active: false, status: 'CLOSED' }),
+            method: 'DELETE',
           });
         }
       }
 
       if (!response.ok) {
-        throw new Error('Failed to deactivate job');
+        throw new Error('Failed to delete job');
       }
 
       setShowDeleteModal(false);
       navigate('/admin/jobs');
     } catch (err: any) {
-      setError(err.message || 'Failed to deactivate job.');
+      setError(err.message || 'Failed to delete job.');
       setShowDeleteModal(false);
     } finally {
       setDeleting(false);
@@ -259,7 +297,13 @@ export function AdminJobForm() {
   }
 
   return (
-    <div className="w-full space-y-5">
+    <>
+      <Toast
+        message={toast.message}
+        variant={toast.variant}
+        onClose={() => setToast((prev) => ({ ...prev, message: null }))}
+      />
+      <div className="w-full space-y-5">
       {/* Top Navigation & Quick Actions Breadcrumb */}
       <JobFormBreadcrumb
         isEditing={isEditing}
@@ -267,6 +311,8 @@ export function AdminJobForm() {
         jobId={id}
         applicantsCount={form.applicants_count || 0}
         requiredAmount={Number(form.required_amount) || 0}
+        canAnnounceLine={form.status === 'OPEN'}
+        onAnnounceLine={() => setShowLineModal(true)}
         onDelete={() => setShowDeleteModal(true)}
       />
 
@@ -287,13 +333,6 @@ export function AdminJobForm() {
         />
 
         {/* Feedback Alerts */}
-        {success && (
-          <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 p-4 rounded-2xl flex items-center gap-3 text-xs sm:text-sm font-bold shadow-2xs">
-            <CheckCircle2 className="w-5 h-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-            <span>Job listing saved successfully! Redirecting to Job Management...</span>
-          </div>
-        )}
-
         {error && (
           <div className="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 p-4 rounded-2xl flex items-center gap-3 text-xs sm:text-sm font-bold shadow-2xs">
             <AlertCircle className="w-5 h-5 shrink-0 text-rose-600 dark:text-rose-400" />
@@ -375,17 +414,27 @@ export function AdminJobForm() {
         />
       </form>
 
-      {/* Delete Confirmation Modal */}
+      {/* Delete & LINE Announcement Confirmation Modals */}
       {isEditing && (
-        <JobDeleteModal
-          jobId={showDeleteModal && id ? Number(id) : null}
-          jobTitle={form.title}
-          isDeleting={deleting}
-          onClose={() => setShowDeleteModal(false)}
-          onConfirm={handleDeleteConfirm}
-        />
+        <>
+          <JobDeleteModal
+            jobId={showDeleteModal && id ? Number(id) : null}
+            jobTitle={form.title}
+            isDeleting={deleting}
+            onClose={() => setShowDeleteModal(false)}
+            onConfirm={handleDeleteConfirm}
+          />
+          <LineAnnounceModal
+            jobId={showLineModal && id ? Number(id) : null}
+            jobTitle={form.title}
+            isSending={announcingLine}
+            onClose={() => setShowLineModal(false)}
+            onConfirm={handleConfirmAnnounceLine}
+          />
+        </>
       )}
-    </div>
+      </div>
+    </>
   );
 }
 

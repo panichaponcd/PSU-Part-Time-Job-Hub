@@ -84,7 +84,7 @@ export function JobScheduleSection({
                   type="date"
                   value={sch.date}
                   onChange={(e) => onScheduleChange(idx, 'date', e.target.value)}
-                  className="w-full h-9 px-3 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-psu-blue focus:outline-none transition-all cursor-pointer"
+                  className="w-full h-9 px-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-psu-blue focus:outline-none transition-all cursor-pointer"
                 />
               </div>
 
@@ -96,7 +96,7 @@ export function JobScheduleSection({
                     type="time"
                     value={sch.start_time}
                     onChange={(e) => onScheduleChange(idx, 'start_time', e.target.value)}
-                    className="h-9 pl-7 pr-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-psu-blue focus:outline-none transition-all"
+                    className="h-9 pl-7 pr-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-psu-blue focus:outline-none transition-all"
                   />
                 </div>
                 <span className="text-xs font-bold text-slate-400">to</span>
@@ -106,7 +106,7 @@ export function JobScheduleSection({
                     type="time"
                     value={sch.end_time}
                     onChange={(e) => onScheduleChange(idx, 'end_time', e.target.value)}
-                    className="h-9 pl-7 pr-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-psu-blue focus:outline-none transition-all"
+                    className="h-9 pl-7 pr-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-psu-blue focus:outline-none transition-all"
                   />
                 </div>
               </div>

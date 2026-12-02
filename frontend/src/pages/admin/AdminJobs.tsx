@@ -9,6 +9,7 @@ import {
   JobCardList,
   JobsPagination,
   JobDeleteModal,
+  LineAnnounceModal,
 } from '../../components/admin/jobs';
 
 function AdminJobs() {
@@ -32,6 +33,7 @@ function AdminJobs() {
   const [isDeleting, setIsDeleting] = useState(false);
 
   // LINE Announcement State
+  const [announceConfirmId, setAnnounceConfirmId] = useState<number | null>(null);
   const [announcingId, setAnnouncingId] = useState<number | null>(null);
   const [toast, setToast] = useState<{ message: string | null; variant: ToastVariant }>({
     message: null,
@@ -47,15 +49,10 @@ function AdminJobs() {
       const response = await apiRequest('/jobs/');
       const data = await response.json();
 
-      const sortedData = data.sort((a: any, b: any) => {
-        if (b.academic_year !== a.academic_year) {
-          return (b.academic_year || 0) - (a.academic_year || 0);
-        }
-        if (b.academic_term !== a.academic_term) {
-          return (b.academic_term || 0) - (a.academic_term || 0);
-        }
-        return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
-      });
+      const sortedData = data.sort(
+        (a: any, b: any) =>
+          new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
+      );
 
       setJobs(sortedData);
       setLoading(false);
@@ -70,8 +67,7 @@ function AdminJobs() {
     setIsDeleting(true);
     try {
       const response = await apiRequest(`/jobs/${deleteConfirmId}/`, {
-        method: 'PATCH',
-        body: JSON.stringify({ is_active: false }),
+        method: 'DELETE',
       });
 
       if (response.ok) {
@@ -85,7 +81,9 @@ function AdminJobs() {
     }
   };
 
-  const handleAnnounceLine = async (jobId: number) => {
+  const handleConfirmAnnounceLine = async () => {
+    if (!announceConfirmId) return;
+    const jobId = announceConfirmId;
     setAnnouncingId(jobId);
     try {
       const response = await apiRequest(`/line/announce/${jobId}/`, { method: 'POST' });
@@ -108,6 +106,7 @@ function AdminJobs() {
       });
     } finally {
       setAnnouncingId(null);
+      setAnnounceConfirmId(null);
     }
   };
 
@@ -164,6 +163,7 @@ function AdminJobs() {
   };
 
   const selectedJobToDelete = jobs.find((j) => j.id === deleteConfirmId);
+  const selectedJobToAnnounce = jobs.find((j) => j.id === announceConfirmId);
 
   return (
     <>
@@ -214,7 +214,7 @@ function AdminJobs() {
             onViewApplicants={(id) => navigate(`/admin/jobs/${id}/applicants`)}
             onEdit={(id) => navigate(`/admin/jobs/${id}/edit`)}
             onDelete={(id) => setDeleteConfirmId(id)}
-            onAnnounceLine={handleAnnounceLine}
+            onAnnounceLine={(id) => setAnnounceConfirmId(id)}
             announcingId={announcingId}
           />
 
@@ -224,7 +224,7 @@ function AdminJobs() {
             onViewApplicants={(id) => navigate(`/admin/jobs/${id}/applicants`)}
             onEdit={(id) => navigate(`/admin/jobs/${id}/edit`)}
             onDelete={(id) => setDeleteConfirmId(id)}
-            onAnnounceLine={handleAnnounceLine}
+            onAnnounceLine={(id) => setAnnounceConfirmId(id)}
             announcingId={announcingId}
           />
 
@@ -239,13 +239,22 @@ function AdminJobs() {
         </>
       )}
 
-      {/* 5. Soft Delete Confirmation Modal */}
+      {/* 5. Delete Confirmation Modal */}
       <JobDeleteModal
         jobId={deleteConfirmId}
         jobTitle={selectedJobToDelete?.title}
         onClose={() => setDeleteConfirmId(null)}
         onConfirm={handleDelete}
         isDeleting={isDeleting}
+      />
+
+      {/* 6. LINE Announcement Confirmation Modal */}
+      <LineAnnounceModal
+        jobId={announceConfirmId}
+        jobTitle={selectedJobToAnnounce?.title}
+        onClose={() => setAnnounceConfirmId(null)}
+        onConfirm={handleConfirmAnnounceLine}
+        isSending={announcingId !== null}
       />
       </div>
     </>

@@ -4,13 +4,15 @@ import { Briefcase, RefreshCw } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import JobCard from '../components/JobCard';
 import { AppBackground, GlassCard, EmptyState, JobCardGridSkeleton } from '../components/ui';
-import { JobFilterToolbar } from '../components/jobs';
+import { JobFilterToolbar, type JobStatusFilter, type JobTypeFilter } from '../components/jobs';
 import Placeholder from '../assets/placeholder-image.jpg';
 import { api } from '../utils/api';
 
 function Jobs() {
   const [jobs, setJobs] = useState<any[]>([]);
-  const [filter, setFilter] = useState<'all' | 'internal' | 'external'>('all');
+  const [filter, setFilter] = useState<JobTypeFilter>('all');
+  const [statusFilter, setStatusFilter] = useState<JobStatusFilter>('all');
+  const [selectedDate, setSelectedDate] = useState('');
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
 
@@ -72,20 +74,33 @@ function Jobs() {
     fetchJobs();
   }, []);
 
-  const filteredJobs = jobs.filter((job) => {
-    const isPublic = job.status === 'OPEN' || job.status === 'CLOSED';
+  const publicJobs = jobs.filter(
+    (job) => job.status === 'OPEN' || job.status === 'CLOSED'
+  );
+
+  const filteredJobs = publicJobs.filter((job) => {
+    const matchesStatus =
+      statusFilter === 'all' ||
+      (statusFilter === 'open' && job.status === 'OPEN') ||
+      (statusFilter === 'closed' && job.status === 'CLOSED');
     const matchesType = filter === 'all' || job.type === filter;
+    const matchesDate =
+      !selectedDate ||
+      (Array.isArray(job.schedules) &&
+        job.schedules.some((s: any) => s.date === selectedDate));
     const matchesSearch =
       job.title.toLowerCase().includes(search.toLowerCase()) ||
       (job.location && job.location.toLowerCase().includes(search.toLowerCase())) ||
       (job.postedBy && job.postedBy.toLowerCase().includes(search.toLowerCase()));
 
-    return isPublic && matchesType && matchesSearch;
+    return matchesStatus && matchesType && matchesDate && matchesSearch;
   });
 
   const resetFilters = () => {
     setSearch('');
     setFilter('all');
+    setStatusFilter('all');
+    setSelectedDate('');
   };
 
   return (
@@ -113,6 +128,13 @@ function Jobs() {
               onClearSearch={() => setSearch('')}
               filter={filter}
               onFilterChange={setFilter}
+              statusFilter={statusFilter}
+              onStatusFilterChange={setStatusFilter}
+              selectedDate={selectedDate}
+              onSelectedDateChange={setSelectedDate}
+              onResetFilters={resetFilters}
+              filteredCount={filteredJobs.length}
+              totalCount={publicJobs.length}
             />
 
             {/* Content Area: Loading / Grid / Empty State */}
