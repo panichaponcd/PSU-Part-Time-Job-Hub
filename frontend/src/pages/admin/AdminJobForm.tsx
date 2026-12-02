@@ -1,6 +1,7 @@
 import { useState, useEffect, ChangeEvent, FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AlertCircle, Send } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import apiRequest from '../../utils/api';
 import { FormCardSkeleton, Toast, ToastVariant } from '../../components/ui';
 import {
@@ -60,6 +61,7 @@ export function AdminJobForm() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [announceToLine, setAnnounceToLine] = useState(true);
   const [showLineModal, setShowLineModal] = useState(false);
   const [announcingLine, setAnnouncingLine] = useState(false);
@@ -173,6 +175,7 @@ export function AdminJobForm() {
     const finalStatus = overrideStatus || form.status;
     const payload = {
       ...form,
+      status: finalStatus,
       compensation_amount: Number(form.compensation_amount),
       required_amount: Number(form.required_amount),
       ...(!isEditing ? { announce_to_line: announceToLine && finalStatus === 'OPEN' } : {}),
@@ -215,6 +218,7 @@ export function AdminJobForm() {
           ? finalStatus === 'CLOSED'
             ? 'Saved as draft!'
             : 'Job listing updated!'
+          : 'Job listing created! You can continue editing or announce on LINE.',
         variant: 'success',
       });
 
@@ -335,6 +339,13 @@ export function AdminJobForm() {
             <span>{error}</span>
           </div>
         )}
+
+        {/* Section 1: Basic Identifiers */}
+        <JobBasicInfoSection
+          title={form.title}
+          organizationName={form.organization_name}
+          locationType={form.location_type}
+          onChange={handleChange}
         />
 
         {/* Section 2: Compensation, Capacity & Academic Classification */}
