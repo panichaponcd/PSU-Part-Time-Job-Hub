@@ -47,8 +47,8 @@ export const JobFilterToolbar: FC<JobFilterToolbarProps> = ({
 
   return (
     <div className="mb-8">
-      {/* Main Filter Row (Single row at xl >= 1280px, clean two-row on tablet/split-screen) */}
-      <div className="flex flex-col xl:flex-row items-stretch xl:items-center gap-3">
+      {/* Main Filter Row (Single row at >= 1060px, clean two-row on tablet/split-screen) */}
+      <div className="flex flex-col min-[1060px]:flex-row items-stretch min-[1060px]:items-center gap-3">
         {/* Search Input Field */}
         <div className="relative flex-1 min-w-0">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
@@ -74,47 +74,49 @@ export const JobFilterToolbar: FC<JobFilterToolbarProps> = ({
           )}
         </div>
 
-        {/* Fixed-Width Secondary Filters: Status + Shift Date + Type Pills */}
-        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 shrink-0">
-          {/* Status Dropdown */}
-          <div className="w-full sm:w-36 shrink-0">
-            <Select
-              value={statusFilter}
-              onChange={(val) => onStatusFilterChange(val as JobStatusFilter)}
-              options={STATUS_OPTIONS}
-              ariaLabel="Filter by job status"
-              className="!rounded-2xl"
-            />
+        {/* Fixed-Width Secondary Filters: Status + Shift Date (left) & Type Pills (right on tablet >= 768px) */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between min-[1060px]:justify-end gap-2.5 shrink-0">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            {/* Status Dropdown */}
+            <div className="w-full sm:flex-1 md:flex-none md:w-36 shrink-0">
+              <Select
+                value={statusFilter}
+                onChange={(val) => onStatusFilterChange(val as JobStatusFilter)}
+                options={STATUS_OPTIONS}
+                ariaLabel="Filter by job status"
+                className="!rounded-2xl"
+              />
+            </div>
+
+            {/* Available Shift Date Picker */}
+            <div className="relative flex items-center w-full sm:flex-1 md:flex-none md:w-[178px] shrink-0">
+              <Calendar className="w-4 h-4 absolute left-3.5 text-psu-blue dark:text-sky-400 pointer-events-none" />
+              <input
+                type="date"
+                value={selectedDate}
+                onChange={(e) => onSelectedDateChange(e.target.value)}
+                aria-label="Filter by available shift date"
+                title="Filter jobs that have a shift on this date"
+                className={`w-full h-11 pl-10 ${
+                  selectedDate ? 'pr-8' : 'pr-3'
+                } rounded-2xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-medium shadow-2xs focus:outline-none focus:ring-2 focus:ring-psu-blue/30 focus:border-psu-blue transition-colors cursor-pointer`}
+              />
+              {selectedDate && (
+                <button
+                  type="button"
+                  onClick={() => onSelectedDateChange('')}
+                  className="absolute right-2.5 p-1 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+                  aria-label="Clear date filter"
+                  title="Clear date filter"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
           </div>
 
-          {/* Available Shift Date Picker */}
-          <div className="relative flex items-center w-full sm:w-[178px] shrink-0">
-            <Calendar className="w-4 h-4 absolute left-3.5 text-psu-blue dark:text-sky-400 pointer-events-none" />
-            <input
-              type="date"
-              value={selectedDate}
-              onChange={(e) => onSelectedDateChange(e.target.value)}
-              aria-label="Filter by available shift date"
-              title="Filter jobs that have a shift on this date"
-              className={`w-full h-11 pl-10 ${
-                selectedDate ? 'pr-8' : 'pr-3'
-              } rounded-2xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-medium shadow-2xs focus:outline-none focus:ring-2 focus:ring-psu-blue/30 focus:border-psu-blue transition-colors cursor-pointer`}
-            />
-            {selectedDate && (
-              <button
-                type="button"
-                onClick={() => onSelectedDateChange('')}
-                className="absolute right-2.5 p-1 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
-                aria-label="Clear date filter"
-                title="Clear date filter"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </div>
-
-          {/* Job Type Segmented Pills (Pure white in light mode, full-width on mobile) */}
-          <div className="flex items-center gap-1 p-1 bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 rounded-2xl shadow-2xs w-full sm:w-auto shrink-0">
+          {/* Job Type Segmented Pills (Pure white in light mode, full-width below 768px) */}
+          <div className="flex items-center gap-1 p-1 bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 rounded-2xl shadow-2xs w-full md:w-auto shrink-0">
             {(['all', 'internal', 'external'] as const).map((type) => {
               const isActive = filter === type;
               return (
@@ -122,7 +124,7 @@ export const JobFilterToolbar: FC<JobFilterToolbarProps> = ({
                   key={type}
                   type="button"
                   onClick={() => onFilterChange(type)}
-                  className={`flex-1 sm:flex-none text-center px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                  className={`flex-1 md:flex-none text-center px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                     isActive
                       ? 'bg-psu-navy dark:bg-psu-blue text-white shadow-sm'
                       : 'bg-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-700/60'
