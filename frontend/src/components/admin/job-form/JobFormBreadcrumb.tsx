@@ -59,10 +59,10 @@ export function JobFormBreadcrumb({
               type="button"
               onClick={onDelete}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-rose-600 dark:text-rose-400 hover:text-white hover:bg-rose-600 dark:hover:bg-rose-600 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 transition-all shadow-2xs text-xs sm:text-sm font-semibold cursor-pointer active:scale-95"
-              title="Deactivate Listing"
+              title="Delete Listing"
             >
               <Trash2 className="w-4 h-4" />
-              <span className="hidden sm:inline">Deactivate</span>
+              <span className="hidden sm:inline">Delete</span>
             </button>
           )}
         </div>

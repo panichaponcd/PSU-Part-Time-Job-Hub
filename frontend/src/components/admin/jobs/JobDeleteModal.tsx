@@ -17,7 +17,7 @@ export function JobDeleteModal({
   isDeleting = false,
 }: JobDeleteModalProps) {
   return (
-    <Modal isOpen={jobId !== null} onClose={onClose} title="Deactivate Job Listing" maxWidth="max-w-lg">
+    <Modal isOpen={jobId !== null} onClose={onClose} title="Delete Job Listing" maxWidth="max-w-lg">
       <div className="space-y-4">
         <div className="p-4 rounded-2xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/50 flex items-start gap-3">
           <div className="w-9 h-9 rounded-xl bg-rose-100 dark:bg-rose-900/60 text-rose-600 dark:text-rose-300 flex items-center justify-center shrink-0">
@@ -25,15 +25,16 @@ export function JobDeleteModal({
           </div>
           <div>
             <p className="text-sm font-bold text-rose-900 dark:text-rose-200">
-              Are you sure you want to deactivate this job posting?
+              Are you sure you want to permanently delete this job posting?
             </p>
             {jobTitle && (
               <p className="text-xs text-rose-700 dark:text-rose-300 mt-1 font-semibold">
-                "{jobTitle}"
+                &quot;{jobTitle}&quot;
               </p>
             )}
             <p className="text-xs text-rose-600 dark:text-rose-400 mt-1.5 leading-relaxed">
-              This posting will be soft-deleted and hidden from student discovery and active lists.
+              This action is permanent and will also erase associated student application and work history. To preserve student history instead, set the job status to{' '}
+              <span className="font-bold">Completed</span>.
             </p>
           </div>
         </div>
@@ -54,7 +55,7 @@ export function JobDeleteModal({
             disabled={isDeleting}
             className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition-all cursor-pointer active:scale-95 disabled:opacity-50"
           >
-            {isDeleting ? 'Deactivating...' : 'Confirm Deactivate'}
+            {isDeleting ? 'Deleting...' : 'Confirm Delete'}
           </button>
         </div>
       </div>

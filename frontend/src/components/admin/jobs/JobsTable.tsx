@@ -216,7 +216,7 @@ export function JobsTable({
                             className="w-full px-3 py-2 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 flex items-center gap-2.5 transition-colors cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5 shrink-0" />
-                            <span>Deactivate Job</span>
+                            <span>Delete Job</span>
                           </button>
                         </div>
                       )}
