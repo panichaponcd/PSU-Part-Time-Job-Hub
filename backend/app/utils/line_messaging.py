@@ -55,13 +55,13 @@ def _format_schedule_lines(job: Job) -> List[str]:
 
 
 def _resolve_poster_url(job: Job) -> Optional[str]:
-    """Return a valid HTTPS image URL for LINE Flex hero, prefixing relative /media paths."""
+    """Return a valid HTTPS image URL for LINE Flex hero, prefixing relative /media and /api/media paths."""
     raw = (job.poster_image_url or "").strip()
     if not raw:
         return None
     if raw.startswith("https://"):
         return raw
-    if raw.startswith("/media/") and PUBLIC_WEB_URL.startswith("https://"):
+    if raw.startswith(("/media/", "/api/media/")) and PUBLIC_WEB_URL.startswith("https://"):
         return f"{PUBLIC_WEB_URL}{raw}"
     return None
 

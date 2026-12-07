@@ -19,7 +19,7 @@ import {
   JobDescription,
   JobApplyCard,
 } from '../components/jobs';
-import { api } from '../utils/api';
+import { api, resolveMediaUrl } from '../utils/api';
 
 export function JobDetail() {
   const { id } = useParams<{ id: string }>();
@@ -45,7 +45,7 @@ export function JobDetail() {
           ...data,
           pay: data.compensation_amount,
           location: data.location_type || 'PSU Phuket',
-          image: data.poster_image_url || placeholder,
+          image: resolveMediaUrl(data.poster_image_url) || placeholder,
           isOpen: data.status === 'OPEN',
           line_group_url: data.line_group_url,
           required_amount: data.required_amount || 0,

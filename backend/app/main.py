@@ -15,6 +15,7 @@ from app.routers import (
     evaluations_router,
     line_router,
     ai_router,
+    uploads_router,
 )
 
 @asynccontextmanager
@@ -78,6 +79,8 @@ async def openapi_redirect():
 # Mount media static files directory (for posters, certificates, avatar images)
 if MEDIA_DIR.exists():
     app.mount("/media", StaticFiles(directory=str(MEDIA_DIR)), name="media")
+    # Same files under /api/media so uploads load through the /api reverse proxy (Tailscale Funnel)
+    app.mount("/api/media", StaticFiles(directory=str(MEDIA_DIR)), name="api_media")
 
 # Include Routers
 app.include_router(auth_router)
@@ -87,6 +90,7 @@ app.include_router(students_router)
 app.include_router(evaluations_router)
 app.include_router(line_router)
 app.include_router(ai_router)
+app.include_router(uploads_router)
 
 @app.get("/")
 def root():
