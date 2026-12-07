@@ -1,10 +1,25 @@
-import { useState, ChangeEvent } from 'react';
-import { Image as ImageIcon, MessageCircle, Eye, EyeOff, CheckCircle2 } from 'lucide-react';
+import { useRef, useState, ChangeEvent } from 'react';
+import {
+  Image as ImageIcon,
+  MessageCircle,
+  Eye,
+  EyeOff,
+  CheckCircle2,
+  Upload,
+  Loader2,
+  AlertCircle,
+} from 'lucide-react';
+import { api, resolveMediaUrl } from '../../../utils/api';
+
+const MAX_POSTER_BYTES = 5 * 1024 * 1024; // 5 MB, matches the backend limit
+const ACCEPTED_POSTER_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 
 export interface JobMediaSectionProps {
   posterImageUrl: string;
   lineGroupUrl: string;
   onChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  /** Called with the stored path (e.g. /api/media/job-posters/abc.jpg) after a successful upload */
+  onPosterUrlChange: (url: string) => void;
 }
 
 interface InviteLinkBadge {
@@ -50,9 +65,49 @@ export function JobMediaSection({
   posterImageUrl,
   lineGroupUrl,
   onChange,
+  onPosterUrlChange,
 }: JobMediaSectionProps) {
   const [showPreview, setShowPreview] = useState(true);
   const [imageError, setImageError] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handlePosterFile = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    // Reset so choosing the same file again still triggers a change
+    e.target.value = '';
+    if (!file) return;
+
+    if (!ACCEPTED_POSTER_TYPES.includes(file.type)) {
+      setUploadError('Please choose a JPEG, PNG, WebP, or GIF image.');
+      return;
+    }
+    if (file.size > MAX_POSTER_BYTES) {
+      setUploadError('Image is too large. The maximum size is 5 MB.');
+      return;
+    }
+
+    setUploading(true);
+    setUploadError(null);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      const res = await api.post('/uploads/job-poster/', formData);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || typeof data.url !== 'string') {
+        setUploadError(typeof data.detail === 'string' ? data.detail : 'Upload failed. Please try again.');
+        return;
+      }
+      setImageError(false);
+      setShowPreview(true);
+      onPosterUrlChange(data.url);
+    } catch {
+      setUploadError('Upload failed. Check your connection and try again.');
+    } finally {
+      setUploading(false);
+    }
+  };
 
   const linkBadge = detectInviteLinkType(lineGroupUrl);
 
@@ -66,55 +121,90 @@ export function JobMediaSection({
             className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider select-none flex items-center gap-1.5"
           >
             <ImageIcon className="w-3.5 h-3.5 text-slate-400" />
-            <span>Poster Image URL</span>
+            <span>Poster Image</span>
           </label>
           <span className="text-[11px] font-semibold text-slate-400 select-none">
             High Res (16:9 or Banner)
           </span>
         </div>
 
-        <div className="relative flex items-center">
-          <ImageIcon className="w-4 h-4 absolute left-3.5 text-slate-400 pointer-events-none" />
+        <div className="flex items-center gap-2">
+          <div className="relative flex items-center flex-1 min-w-0">
+            <ImageIcon className="w-4 h-4 absolute left-3.5 text-slate-400 pointer-events-none" />
+            <input
+              id="posterUrl"
+              name="poster_image_url"
+              type="text"
+              inputMode="url"
+              value={posterImageUrl}
+              onChange={(e) => {
+                setImageError(false);
+                setUploadError(null);
+                onChange(e);
+              }}
+              placeholder="Paste an image URL or upload a file"
+              className="w-full h-11 pl-10 pr-24 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium text-xs sm:text-sm border border-slate-200 dark:border-slate-700 focus:border-psu-blue focus:ring-2 focus:ring-psu-blue/20 outline-none transition-colors placeholder:text-slate-400 truncate"
+            />
+            {posterImageUrl && (
+              <button
+                type="button"
+                onClick={() => setShowPreview((prev) => !prev)}
+                className="absolute right-2 px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-700 hover:bg-psu-blue hover:text-white text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors shadow-2xs flex items-center gap-1 cursor-pointer"
+                title="Toggle image preview"
+              >
+                {showPreview ? (
+                  <>
+                    <EyeOff className="w-3.5 h-3.5" />
+                    <span>Hide</span>
+                  </>
+                ) : (
+                  <>
+                    <Eye className="w-3.5 h-3.5" />
+                    <span>Preview</span>
+                  </>
+                )}
+              </button>
+            )}
+          </div>
+
           <input
-            id="posterUrl"
-            name="poster_image_url"
-            type="url"
-            value={posterImageUrl}
-            onChange={(e) => {
-              setImageError(false);
-              onChange(e);
-            }}
-            placeholder="https://images.unsplash.com/photo-..."
-            className="w-full h-11 pl-10 pr-24 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-medium text-xs sm:text-sm border border-slate-200 dark:border-slate-700 focus:border-psu-blue focus:ring-2 focus:ring-psu-blue/20 outline-none transition-colors placeholder:text-slate-400 truncate"
+            ref={fileInputRef}
+            type="file"
+            accept={ACCEPTED_POSTER_TYPES.join(',')}
+            onChange={handlePosterFile}
+            className="hidden"
+            aria-hidden="true"
+            tabIndex={-1}
           />
-          {posterImageUrl && (
-            <button
-              type="button"
-              onClick={() => setShowPreview((prev) => !prev)}
-              className="absolute right-2 px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-700 hover:bg-psu-blue hover:text-white text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors shadow-2xs flex items-center gap-1 cursor-pointer"
-              title="Toggle image preview"
-            >
-              {showPreview ? (
-                <>
-                  <EyeOff className="w-3.5 h-3.5" />
-                  <span>Hide</span>
-                </>
-              ) : (
-                <>
-                  <Eye className="w-3.5 h-3.5" />
-                  <span>Preview</span>
-                </>
-              )}
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={uploading}
+            className="h-11 px-3.5 shrink-0 rounded-xl bg-psu-blue hover:bg-psu-navy dark:bg-psu-blue dark:hover:bg-psu-navy text-white text-xs sm:text-sm font-bold transition-colors shadow-sm flex items-center gap-1.5 disabled:opacity-60 disabled:cursor-wait cursor-pointer"
+            title="Upload an image file (JPEG, PNG, WebP, GIF, max 5 MB)"
+          >
+            {uploading ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <Upload className="w-4 h-4" />
+            )}
+            <span>{uploading ? 'Uploading…' : 'Upload'}</span>
+          </button>
         </div>
+
+        {uploadError && (
+          <p role="alert" className="flex items-center gap-1.5 text-[11px] font-semibold text-rose-600 dark:text-rose-400">
+            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+            <span>{uploadError}</span>
+          </p>
+        )}
 
         {/* Live Poster Thumbnail Preview */}
         {posterImageUrl && showPreview && (
           <div className="mt-1.5 p-2 rounded-xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 flex items-center gap-3 overflow-hidden">
             {!imageError ? (
               <img
-                src={posterImageUrl}
+                src={resolveMediaUrl(posterImageUrl)}
                 alt="Job poster preview"
                 onError={() => setImageError(true)}
                 className="w-20 h-14 object-cover rounded-lg shadow-2xs shrink-0 bg-slate-200 dark:bg-slate-700"

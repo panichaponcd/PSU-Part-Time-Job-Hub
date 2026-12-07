@@ -8,3 +8,5 @@ backend/venv/
 *.sqlite3
 psu-part-time-rules.md
 test
+# Uploaded job posters (local dev runs)
+backend/media/job-posters/

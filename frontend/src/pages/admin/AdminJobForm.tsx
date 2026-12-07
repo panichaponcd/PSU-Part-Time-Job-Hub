@@ -373,6 +373,7 @@ export function AdminJobForm() {
           posterImageUrl={form.poster_image_url}
           lineGroupUrl={form.line_group_url}
           onChange={handleChange}
+          onPosterUrlChange={(url) => handleSelectChange('poster_image_url', url)}
         />
 
         {/* Section 5: Work Schedule Shifts Dynamic Manager */}

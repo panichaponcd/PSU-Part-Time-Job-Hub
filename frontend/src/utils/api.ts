@@ -16,6 +16,17 @@ const getApiBaseUrl = () => {
 };
 export const API_BASE_URL = getApiBaseUrl();
 
+/**
+ * Turn a backend-relative media path (e.g. an uploaded job poster at
+ * "/api/media/job-posters/abc.jpg") into a full URL on the API server.
+ * Any other value (https:// links, bundled assets, empty) is returned unchanged.
+ */
+export function resolveMediaUrl<T extends string | null | undefined>(url: T): T | string {
+  if (typeof url !== 'string' || !url.startsWith('/api/media/')) return url;
+  const apiOrigin = API_BASE_URL.replace(/\/api\/?$/, '');
+  return `${apiOrigin}${url}`;
+}
+
 export function isJwtExpired(token: string | null): boolean {
   if (!token) return true;
   try {

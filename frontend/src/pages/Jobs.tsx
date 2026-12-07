@@ -6,7 +6,7 @@ import JobCard from '../components/JobCard';
 import { AppBackground, GlassCard, EmptyState, JobCardGridSkeleton } from '../components/ui';
 import { JobFilterToolbar, type JobStatusFilter, type JobTypeFilter } from '../components/jobs';
 import Placeholder from '../assets/placeholder-image.jpg';
-import { api } from '../utils/api';
+import { api, resolveMediaUrl } from '../utils/api';
 
 function Jobs() {
   const [jobs, setJobs] = useState<any[]>([]);
@@ -53,7 +53,7 @@ function Jobs() {
               ...job,
               pay: job.compensation_amount,
               location: job.location_type,
-              image: job.poster_image_url || Placeholder,
+              image: resolveMediaUrl(job.poster_image_url) || Placeholder,
               isOpen: job.status === 'OPEN',
               type: job.job_type ? job.job_type.toLowerCase() : 'internal',
               date: displayDate,

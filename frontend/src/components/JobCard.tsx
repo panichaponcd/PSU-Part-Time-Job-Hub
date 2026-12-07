@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Banknote, Calendar, MapPin, ArrowRight } from 'lucide-react';
 import placeholder from '../assets/placeholder-image.jpg';
+import { resolveMediaUrl } from '../utils/api';
 
 export interface JobCardProps {
   job: {
@@ -34,7 +35,7 @@ function JobCard({ job }: JobCardProps) {
     (e.target as HTMLImageElement).src = placeholder;
   };
 
-  const imageUrl = job.image || job.poster_image_url || placeholder;
+  const imageUrl = resolveMediaUrl(job.image || job.poster_image_url) || placeholder;
   const pay = job.pay || job.compensation_amount || '0';
   const location = job.location || job.location_type || 'PSU Phuket';
   const isOpen = job.isOpen !== undefined ? job.isOpen : job.status === 'OPEN';
